@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Verikey.App</RootNamespace>
+    <AssemblyName>Verikey.App</AssemblyName>
+    <EnableDefaultAwauiItems>true</EnableDefaultAwauiItems>
+    <AwAUIMarkupNamespaces>Verikey.App.Components;Verikey.App.Pages</AwAUIMarkupNamespaces>
+    <AwAUIDirectBindings>true</AwAUIDirectBindings>
+    <AwAUICssMinify>false</AwAUICssMinify>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwAUI.UI" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Markup" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Shadcn" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Icons.Lucide" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Controls" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Svg" Version="0.3.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Verikey.Core\Verikey.Core.csproj" />
+  </ItemGroup>
+
+</Project>

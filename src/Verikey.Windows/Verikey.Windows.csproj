@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 使用 Windows SDK 投影，以便调用 Windows Hello（UserConsentVerifier）等 WinRT API -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <ApplicationTitle>Verikey</ApplicationTitle>
+    <RootNamespace>Verikey.Windows</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 桌面宿主：AwAppBuilder、窗口生命周期与原生后端（按 RID 自动选择） -->
+    <PackageReference Include="AwAUI.Desktop.App" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Shadcn" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Icons.Lucide" Version="0.3.10" />
+
+    <!-- DPAPI 用户级数据保护 -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Verikey.Core\Verikey.Core.csproj" />
+    <ProjectReference Include="..\Verikey.App\Verikey.App.csproj" />
+  </ItemGroup>
+
+</Project>

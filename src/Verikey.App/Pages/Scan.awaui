@@ -1,0 +1,184 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => Back()">
+            <Icon Document="@LucideIcons.ChevronLeft" Size="18px" />
+        </Button>
+        <text class="title">扫码添加</text>
+    </div>
+
+    <div class="body">
+        <div class="panel">
+            <text class="panel-title">扫描二维码</text>
+            <text class="hint">将服务商的 TOTP 二维码放入取景框，扫描后会自动导入条目。</text>
+            <Button @onclick="e => { _ = ScanAsync(); }" Disabled="@Store.Busy.Value" Class="action">
+                @if (Store.Busy.Value)
+                {
+                    <text>正在扫码...</text>
+                }
+                else
+                {
+                    <text>开始扫码</text>
+                }
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">手动输入链接</text>
+            <text class="hint">也可以直接粘贴 otpauth:// 开头的链接。</text>
+            <Input Value="@_manual.Value" OnChange="e => SetManual(e.Value)" Placeholder="otpauth://totp/..." />
+            <Button Variant="ButtonVariant.Outline" @onclick="e => { _ = ImportManualAsync(); }" Disabled="@Store.Busy.Value" Class="action">
+                <text>导入</text>
+            </Button>
+        </div>
+    </div>
+</div>
+
+<style>
+.page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+.action {
+    width: 100%;
+}
+</style>
+
+@code {
+    readonly State<string> _manual = new(string.Empty);
+
+    AppStore Store => AppStore.Instance;
+
+    void SetManual(string? value) => _manual.Value = value ?? string.Empty;
+
+    void Back()
+    {
+        Store.Route.Value = AppRoute.Vault;
+    }
+
+    async Task ScanAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        if (Store.Scanner is null)
+        {
+            Store.ShowNotice("当前平台不支持扫码", true);
+            return;
+        }
+
+        Store.Busy.Value = true;
+        Store.SuppressAutoLock();
+        try
+        {
+            string? content = await Store.Scanner.ScanAsync();
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                return;
+            }
+
+            await ImportAsync(content);
+        }
+        catch (QrScanException ex) when (ex.PermissionDenied)
+        {
+            Store.ShowNotice("需要相机权限，请在系统设置中为 Verikey 开启相机权限后重试", true);
+        }
+        catch (Exception ex)
+        {
+            Store.ShowNotice($"扫码失败：{ex.Message}", true);
+        }
+        finally
+        {
+            Store.ResumeAutoLock();
+            Store.Busy.Value = false;
+        }
+    }
+
+    async Task ImportManualAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_manual.Value))
+        {
+            Store.ShowNotice("请输入 otpauth 链接", true);
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            await ImportAsync(_manual.Value);
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+
+    async Task ImportAsync(string content)
+    {
+        Verikey.Core.Utils.Result<bool> result = await Store.ImportFromOtpAuthAsync(content);
+        if (!result.IsSuccess)
+        {
+            Store.ShowNotice(result.Error ?? "导入失败", true);
+            return;
+        }
+
+        Store.ShowNotice("导入成功");
+        Store.Route.Value = AppRoute.Vault;
+    }
+}

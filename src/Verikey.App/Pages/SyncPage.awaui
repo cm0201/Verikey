@@ -1,0 +1,426 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => Back()">
+            <Icon Document="@LucideIcons.ChevronLeft" Size="18px" />
+        </Button>
+        <text class="title">同步</text>
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => { _ = SyncAsync(); }" Disabled="@Store.SyncInProgress.Value">
+            <Icon Document="@LucideIcons.RefreshCw" Size="18px" />
+        </Button>
+    </div>
+
+    <div class="body">
+        <div class="panel">
+            <text class="panel-title">同步目标</text>
+            @if (Store.SyncTargets.Value.Count == 0)
+            {
+                <text class="hint">还没有配置同步目标，先在下方添加一个。</text>
+            }
+            else
+            {
+                @foreach (var target in Store.SyncTargets.Value)
+                {
+                    <div @key="target.Id"
+                         class="target @(target.Id == Store.SelectedTargetId.Value ? "target-active" : "")"
+                         @onclick="() => Select(target.Id)">
+                        <div class="target-info">
+                            <text class="target-kind">@KindLabel(target.Kind)</text>
+                            <text class="target-ref">@target.Target</text>
+                            <text class="target-file">@target.FilePath</text>
+                            @if (target.LastSyncedAt is not null)
+                            {
+                                <text class="target-file">上次同步：@target.LastSyncedAt.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</text>
+                            }
+                        </div>
+                        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => { _ = TestConnectionAsync(target); }">
+                            <text>@(_testingId.Value == target.Id ? "测试中..." : "测试连接")</text>
+                        </Button>
+                        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => { _ = Remove(target.Id); }">
+                            <Icon Document="@LucideIcons.X" Size="16px" />
+                        </Button>
+                    </div>
+                }
+            }
+        </div>
+
+        @if (Store.SyncSummary.Value is not null)
+        {
+            <div class="panel">
+                <text class="panel-title">最近一次同步</text>
+                <text class="hint">@Store.SyncSummary.Value</text>
+            </div>
+        }
+
+        <div class="panel">
+            <text class="panel-title">新增同步目标</text>
+
+            <div class="segment">
+                <Button Variant="@(_kind.Value == SyncTargetKind.GitHub ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _kind.Value = SyncTargetKind.GitHub; }">
+                    <text>GitHub</text>
+                </Button>
+                <Button Variant="@(_kind.Value == SyncTargetKind.Gitee ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _kind.Value = SyncTargetKind.Gitee; }">
+                    <text>Gitee</text>
+                </Button>
+                <Button Variant="@(_kind.Value == SyncTargetKind.LocalFile ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _kind.Value = SyncTargetKind.LocalFile; }">
+                    <text>本机目录</text>
+                </Button>
+            </div>
+
+            @if (_kind.Value == SyncTargetKind.LocalFile)
+            {
+                <div class="row">
+                    <text class="hint">@(_directory.Value.Length > 0 ? _directory.Value : "尚未选择目录")</text>
+                    <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="e => { _ = PickDirectoryAsync(); }">
+                        <text>选择目录</text>
+                    </Button>
+                </div>
+            }
+            else
+            {
+                <Input Value="@_target.Value" OnChange="e => SetTarget(e.Value)" Placeholder="owner/repo" />
+                <Input Value="@_token.Value" OnChange="e => SetToken(e.Value)" IsSensitive="@true" Placeholder="访问令牌" />
+            }
+
+            <Input Value="@_filePath.Value" OnChange="e => SetFilePath(e.Value)" Placeholder="verikey-backup.json" />
+
+            <Button @onclick="e => { _ = SaveTargetAsync(); }" Disabled="@Store.Busy.Value" Class="action">
+                <text>保存目标</text>
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">备份历史</text>
+            @if (Store.SyncHistory.Value.Count == 0)
+            {
+                <text class="hint">暂无备份记录。</text>
+            }
+            else
+            {
+                @foreach (var record in Store.SyncHistory.Value)
+                {
+                    <div @key="record.Id" class="history">
+                        <text class="history-target">@record.Kind · @record.TargetRef</text>
+                        <text class="history-meta">@HistoryMeta(record)</text>
+                        @if (!string.IsNullOrEmpty(record.ErrorMessage))
+                        {
+                            <text class="history-error">@record.ErrorMessage</text>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+.page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+.segment {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.target {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+}
+
+.target-active {
+    border-color: var(--primary);
+}
+
+.target-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.target-kind {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.target-ref {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.target-file {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-target {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.history-meta {
+    font-size: 12px;
+    opacity: 0.65;
+}
+
+.history-error {
+    font-size: 12px;
+    color: var(--destructive);
+}
+
+.action {
+    width: 100%;
+}
+</style>
+
+@code {
+    readonly State<SyncTargetKind> _kind = new(SyncTargetKind.GitHub);
+    readonly State<string> _target = new(string.Empty);
+    readonly State<string> _token = new(string.Empty);
+    readonly State<string> _filePath = new("verikey-backup.json");
+    readonly State<string> _directory = new(string.Empty);
+    readonly State<string> _testingId = new(string.Empty);
+
+    AppStore Store => AppStore.Instance;
+
+    static string KindLabel(SyncTargetKind kind) => kind switch
+    {
+        SyncTargetKind.GitHub => "GitHub",
+        SyncTargetKind.Gitee => "Gitee",
+        SyncTargetKind.LocalFile => "本机目录",
+        _ => "未知",
+    };
+
+    /// <summary>备份历史摘要：时间、状态、条目数与文件体积。</summary>
+    static string HistoryMeta(BackupRecord record)
+    {
+        int count = string.IsNullOrWhiteSpace(record.EntryIdsJson)
+            ? 0
+            : record.EntryIdsJson.Split(',', StringSplitOptions.RemoveEmptyEntries).Length;
+
+        string size = record.SizeBytes > 0
+            ? $" · {record.SizeBytes / 1024.0:F1} KB"
+            : string.Empty;
+
+        string changes = record.AddedCount > 0 || record.RemovedCount > 0
+            ? $" · +{record.AddedCount} 新增 / -{record.RemovedCount} 删除"
+            : string.Empty;
+
+        string status = record.Status == "success" ? "成功" : "失败";
+        return $"{record.CreatedAt.ToLocalTime():yyyy-MM-dd HH:mm:ss} · {status} · {count} 条{size}{changes}";
+    }
+
+    void SetTarget(string? value) => _target.Value = value ?? string.Empty;
+
+    void SetToken(string? value) => _token.Value = value ?? string.Empty;
+
+    void SetFilePath(string? value) => _filePath.Value = value ?? string.Empty;
+
+    void Back()
+    {
+        Store.Route.Value = AppRoute.Vault;
+    }
+
+    void Select(string id)
+    {
+        Store.SelectedTargetId.Value = id;
+    }
+
+    async Task Remove(string id)
+    {
+        await Store.RemoveSyncTargetAsync(id);
+        Store.ShowNotice("已删除同步目标");
+    }
+
+    async Task TestConnectionAsync(SyncTarget target)
+    {
+        if (_testingId.Value.Length > 0)
+        {
+            return;
+        }
+
+        _testingId.Value = target.Id;
+        try
+        {
+            Verikey.Core.Utils.Result<string> result = await Store.TestSyncTargetAsync(target);
+            if (result.IsSuccess)
+            {
+                Store.ShowNotice(result.Value ?? "连接成功");
+            }
+            else
+            {
+                Store.ShowNotice(result.Error ?? "连接失败", true);
+            }
+        }
+        finally
+        {
+            _testingId.Value = string.Empty;
+        }
+    }
+
+    async Task PickDirectoryAsync()
+    {
+        if (Store.FileStore is null)
+        {
+            Store.ShowNotice("当前平台不支持目录选择", true);
+            return;
+        }
+
+        Store.SuppressAutoLock();
+        string? uri;
+        try
+        {
+            uri = await Store.FileStore.PickDirectoryAsync();
+        }
+        finally
+        {
+            Store.ResumeAutoLock();
+        }
+
+        if (string.IsNullOrEmpty(uri))
+        {
+            return;
+        }
+
+        _directory.Value = uri;
+    }
+
+    async Task SaveTargetAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        string reference = _kind.Value == SyncTargetKind.LocalFile ? _directory.Value : _target.Value;
+        if (string.IsNullOrWhiteSpace(reference))
+        {
+            Store.ShowNotice(_kind.Value == SyncTargetKind.LocalFile ? "请先选择目录" : "请填写仓库地址", true);
+            return;
+        }
+
+        SyncTarget target = new()
+        {
+            Id = Guid.NewGuid().ToString("N"),
+            Kind = _kind.Value,
+            Label = KindLabel(_kind.Value),
+            Target = reference.Trim(),
+            Token = _kind.Value == SyncTargetKind.LocalFile ? string.Empty : _token.Value.Trim(),
+            FilePath = string.IsNullOrWhiteSpace(_filePath.Value) ? "verikey-backup.json" : _filePath.Value.Trim(),
+        };
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = await Store.AddSyncTargetAsync(target);
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "保存失败", true);
+                return;
+            }
+
+            _target.Value = string.Empty;
+            _token.Value = string.Empty;
+            _directory.Value = string.Empty;
+            Store.ShowNotice("已保存同步目标");
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+
+    async Task SyncAsync()
+    {
+        if (Store.SyncInProgress.Value)
+        {
+            return;
+        }
+
+        Verikey.Core.Utils.Result<string> result = await Store.SyncAsync();
+        if (!result.IsSuccess)
+        {
+            Store.ShowNotice(result.Error ?? "同步失败", true);
+            return;
+        }
+
+        Store.ShowNotice(result.Value ?? "同步失败");
+    }
+}

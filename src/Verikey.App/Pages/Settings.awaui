@@ -1,0 +1,353 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => Back()">
+            <Icon Document="@LucideIcons.ChevronLeft" Size="18px" />
+        </Button>
+        <text class="title">设置</text>
+    </div>
+
+    <div class="body">
+        <div class="panel">
+            <text class="panel-title">生物识别</text>
+            <div class="row">
+                <text class="hint">@Store.BiometricStatusText.Value</text>
+                <Switch Checked="@Store.BiometricEnabled.Value"
+                        CheckedChanged="v => { _ = SetBiometricAsync(v); }"
+                        Disabled="@(!Store.BiometricAvailable.Value)" />
+            </div>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">安全</text>
+            <div class="row">
+                <text class="hint">防截屏：开启后系统截屏与录屏将得到空白画面</text>
+                <Switch Checked="@Store.ScreenSecurityEnabled.Value" CheckedChanged="v => { _ = SetScreenSecurityAsync(v); }" />
+            </div>
+            <div class="row">
+                <text class="hint">离开应用时自动锁定</text>
+                <Switch Checked="@Store.AutoLockEnabled.Value" CheckedChanged="v => { _ = SetAutoLockAsync(v); }" />
+            </div>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">外观</text>
+            <div class="segment">
+                <Button Variant="@(Store.ThemeMode.Value == AppThemeMode.System ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _ = SetThemeModeAsync(AppThemeMode.System); }">
+                    <text>跟随系统</text>
+                </Button>
+                <Button Variant="@(Store.ThemeMode.Value == AppThemeMode.Light ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _ = SetThemeModeAsync(AppThemeMode.Light); }">
+                    <text>浅色</text>
+                </Button>
+                <Button Variant="@(Store.ThemeMode.Value == AppThemeMode.Dark ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _ = SetThemeModeAsync(AppThemeMode.Dark); }">
+                    <text>深色</text>
+                </Button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">剪贴板</text>
+            <div class="row">
+                <text class="hint">复制验证码后自动清空剪贴板</text>
+                <Switch Checked="@Store.ClipboardAutoClear.Value" CheckedChanged="v => { _ = SetClipboardAutoClearAsync(v); }" />
+            </div>
+            <div class="row">
+                <text class="hint nowrap">自动清空延迟</text>
+                <Input Value="@_clearSeconds.Value"
+                       OnChange="e => SetClearSeconds(e.Value)"
+                       Placeholder="秒（5-300）"
+                       Class="seconds" />
+                <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="e => { _ = SetClearSecondsAsync(); }">
+                    <text>保存</text>
+                </Button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">修改主密码</text>
+            <Input Value="@_newPassword.Value"
+                   OnChange="e => SetNewPassword(e.Value)"
+                   InputType="password"
+                   IsSensitive="@true"
+                   Placeholder="新密码，至少 6 位" />
+            <Input Value="@_confirm.Value"
+                   OnChange="e => SetConfirm(e.Value)"
+                   InputType="password"
+                   IsSensitive="@true"
+                   Placeholder="再次输入新密码" />
+            <Button Variant="ButtonVariant.Outline" @onclick="e => { _ = ChangePasswordAsync(); }" Disabled="@Store.Busy.Value" Class="action">
+                <text>修改主密码</text>
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">同步</text>
+            <text class="hint">将条目备份到 GitHub、Gitee 或本机目录，支持多端双向合并。</text>
+            <Button Variant="ButtonVariant.Outline" @onclick="e => GoSync()" Class="action">
+                <text>前往同步设置</text>
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">锁定</text>
+            <text class="hint">立即清零内存中的密钥并返回解锁页。</text>
+            <Button Variant="ButtonVariant.Destructive" @onclick="e => LockNow()" Class="action">
+                <text>立即锁定</text>
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">关于</text>
+            <text class="hint">Verikey v2.0.0 · TOTP 管理器</text>
+            <Button Variant="ButtonVariant.Outline" @onclick="e => { _showAbout.Value = true; }" Class="action">
+                <text>查看详情</text>
+            </Button>
+        </div>
+    </div>
+</div>
+
+<AlertDialog Open="@_showAbout.Value" OpenChanged="v => { _showAbout.Value = v; }">
+    <AlertDialogContent>
+        <AlertDialogHeader>
+            <AlertDialogTitle>关于 Verikey</AlertDialogTitle>
+            <AlertDialogDescription>Verikey v2.0.0</AlertDialogDescription>
+        </AlertDialogHeader>
+        <text class="about-line">TOTP 管理器（国密 SM4/SM3 加密）</text>
+        <text class="about-line">Version：2.0.0 (build 3)</text>
+        <text class="about-line">开发者：HUGO.CM (156796551@qq.com)</text>
+        <text class="about-line">许可证：Apache License 2.0</text>
+        <AlertDialogFooter>
+            <AlertDialogAction OnClick="e => { _showAbout.Value = false; }">
+                <text>关闭</text>
+            </AlertDialogAction>
+        </AlertDialogFooter>
+    </AlertDialogContent>
+</AlertDialog>
+
+<style>
+.page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.hint {
+    flex: 1;
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+/* 与输入框同行的短标签不能被压缩换行。 */
+.nowrap {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.action {
+    width: 100%;
+}
+
+.segment {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.seconds {
+    width: 120px;
+}
+
+.about-line {
+    font-size: 13px;
+    line-height: 1.7;
+}
+</style>
+
+@code {
+    readonly State<string> _newPassword = new(string.Empty);
+    readonly State<string> _confirm = new(string.Empty);
+    readonly State<string> _clearSeconds = new("30");
+    readonly State<bool> _showAbout = new(false);
+
+    AppStore Store => AppStore.Instance;
+
+    protected override void OnMount()
+    {
+        _clearSeconds.Value = Store.ClipboardClearSeconds.Value.ToString();
+    }
+
+    void SetNewPassword(string? value) => _newPassword.Value = value ?? string.Empty;
+
+    void SetConfirm(string? value) => _confirm.Value = value ?? string.Empty;
+
+    void SetClearSeconds(string? value) => _clearSeconds.Value = value ?? string.Empty;
+
+    void Back()
+    {
+        Store.Route.Value = AppRoute.Vault;
+    }
+
+    void GoSync()
+    {
+        Store.Route.Value = AppRoute.Sync;
+    }
+
+    void LockNow()
+    {
+        Store.LockNow();
+    }
+
+    async Task SetBiometricAsync(bool? value)
+    {
+        bool enabled = value ?? false;
+        if (enabled == Store.BiometricEnabled.Value)
+        {
+            return;
+        }
+
+        Verikey.Core.Utils.Result<bool> result = enabled
+            ? await Store.EnableBiometricAsync()
+            : await Store.DisableBiometricAsync();
+
+        if (!result.IsSuccess)
+        {
+            Store.ShowNotice(result.Error ?? "操作失败", true);
+        }
+
+        await Store.RefreshBiometricStateAsync();
+    }
+
+    async Task SetScreenSecurityAsync(bool? value)
+    {
+        await Store.SetScreenSecurityAsync(value ?? false);
+    }
+
+    async Task SetAutoLockAsync(bool? value)
+    {
+        await Store.SetAutoLockAsync(value ?? false);
+    }
+
+    async Task SetThemeModeAsync(AppThemeMode mode)
+    {
+        if (Store.ThemeMode.Value == mode)
+        {
+            return;
+        }
+
+        await Store.SetThemeModeAsync(mode);
+    }
+
+    async Task SetClipboardAutoClearAsync(bool? value)
+    {
+        await Store.SetClipboardAutoClearAsync(value ?? false);
+    }
+
+    async Task SetClearSecondsAsync()
+    {
+        if (!int.TryParse(_clearSeconds.Value, out int seconds))
+        {
+            Store.ShowNotice("请输入 5-300 之间的整数", true);
+            return;
+        }
+
+        await Store.SetClipboardClearSecondsAsync(seconds);
+        _clearSeconds.Value = Store.ClipboardClearSeconds.Value.ToString();
+        Store.ShowNotice("已保存");
+    }
+
+    async Task ChangePasswordAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        if (_newPassword.Value.Length < LockService.MinPasswordLength)
+        {
+            Store.ShowNotice($"主密码至少 {LockService.MinPasswordLength} 位", true);
+            return;
+        }
+
+        if (_newPassword.Value != _confirm.Value)
+        {
+            Store.ShowNotice("两次输入不一致", true);
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = await Store.ChangePasswordAsync(_newPassword.Value);
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "修改失败", true);
+                return;
+            }
+
+            _newPassword.Value = string.Empty;
+            _confirm.Value = string.Empty;
+            Store.ShowNotice("主密码已更新");
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+}

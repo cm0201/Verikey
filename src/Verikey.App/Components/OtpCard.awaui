@@ -1,0 +1,246 @@
+@namespace Verikey.App.Components
+
+<div class="card @(Urgent ? "card-urgent" : "")">
+    <div class="row">
+        <div class="info">
+            <text class="title">@Item.Title</text>
+            @if (!string.IsNullOrEmpty(Item.AccountName))
+            {
+                <text class="account">@Item.AccountName</text>
+            }
+        </div>
+
+        <div class="code-box">
+            <text class="code">@(_code.Value)</text>
+            <text class="remain">@(_remaining.Value) 秒</text>
+        </div>
+    </div>
+
+    <div class="bar-track">
+        <div class="bar" style="width: @(_progress.Value * 100)%"></div>
+    </div>
+
+    @if (_confirming.Value)
+    {
+        <div class="confirm">
+            <text class="confirm-text">确认删除该条目？</text>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => CancelDelete()">
+                <text>取消</text>
+            </Button>
+            <Button Variant="ButtonVariant.Destructive" Size="ButtonSize.Sm" @onclick="e => { _ = DeleteAsync(); }">
+                <text>删除</text>
+            </Button>
+        </div>
+    }
+    else
+    {
+        <div class="actions">
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm"
+                    @onclick="e => { _ = MoveAsync(-1); }" Disabled="@(!_canMoveUp.Value)">
+                <Icon Document="@LucideIcons.ChevronUp" Size="16px" />
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm"
+                    @onclick="e => { _ = MoveAsync(1); }" Disabled="@(!_canMoveDown.Value)">
+                <Icon Document="@LucideIcons.ChevronDown" Size="16px" />
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => { _ = CopyAsync(); }">
+                <Icon Document="@LucideIcons.Copy" Size="16px" />
+                <text>复制</text>
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => ShowQr()">
+                <text>二维码</text>
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => Edit()">
+                <text>编辑</text>
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => { _confirming.Value = true; }">
+                <Icon Document="@LucideIcons.X" Size="16px" />
+                <text>删除</text>
+            </Button>
+        </div>
+    }
+</div>
+
+<style>
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.card-urgent {
+    border-color: var(--destructive);
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.account {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.code {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family: monospace;
+}
+
+.remain {
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.bar-track {
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--muted);
+    overflow: hidden;
+}
+
+.bar {
+    height: 3px;
+    background-color: var(--primary);
+}
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.confirm {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.confirm-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--destructive);
+}
+</style>
+
+@code {
+    /// <summary>展示的条目。</summary>
+    public EntryItem Item { get; set; } = null!;
+
+    readonly State<string> _code = new(string.Empty);
+    readonly State<int> _remaining = new(0);
+    readonly State<double> _progress = new(0);
+    readonly State<bool> _confirming = new(false);
+    readonly State<bool> _canMoveUp = new(false);
+    readonly State<bool> _canMoveDown = new(false);
+
+    AppStore Store => AppStore.Instance;
+
+    bool Urgent => _urgent.Value;
+
+    readonly State<bool> _urgent = new(false);
+
+    protected override void OnMount()
+    {
+        Store.Tick += OnTick;
+        Sync();
+    }
+
+    protected override void OnUnmount()
+    {
+        Store.Tick -= OnTick;
+    }
+
+    void OnTick()
+    {
+        Sync();
+    }
+
+    void Sync()
+    {
+        _code.Value = EntryItem.FormatCode(Item.Code.Peek(), Item.Digits);
+        _remaining.Value = Item.Remaining.Peek();
+        _progress.Value = Item.Progress.Peek();
+        _urgent.Value = Item.IsUrgent.Peek();
+
+        IReadOnlyList<EntryItem> all = Store.Entries.Value;
+        int index = -1;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Id == Item.Id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        _canMoveUp.Value = index > 0;
+        _canMoveDown.Value = index >= 0 && index < all.Count - 1;
+    }
+
+    void CancelDelete()
+    {
+        _confirming.Value = false;
+    }
+
+    async Task CopyAsync()
+    {
+        string code = Item.Code.Peek();
+        bool ok = await Store.CopyCodeAsync(code);
+        Store.ShowNotice(ok ? "已复制" : "复制失败", !ok);
+    }
+
+    async Task DeleteAsync()
+    {
+        _confirming.Value = false;
+        await Store.DeleteEntryAsync(Item.Id);
+        Store.ShowNotice("已删除");
+    }
+
+    async Task MoveAsync(int offset)
+    {
+        await Store.MoveEntryAsync(Item.Id, offset);
+    }
+
+    void Edit()
+    {
+        Store.OpenEdit(Item.Id);
+    }
+
+    void ShowQr()
+    {
+        Store.OpenQrCode(Item.Id);
+    }
+}

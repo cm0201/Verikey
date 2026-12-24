@@ -1,0 +1,330 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => Back()">
+            <Icon Document="@LucideIcons.ChevronLeft" Size="18px" />
+        </Button>
+        <text class="title">@(_editing.Value ? "编辑条目" : "添加条目")</text>
+    </div>
+
+    <div class="form">
+        <div class="row">
+            <text class="label">签发方</text>
+            <Input Value="@_issuer.Value" OnChange="e => SetIssuer(e.Value)" Placeholder="例如 GitHub" />
+        </div>
+
+        <div class="row">
+            <text class="label">账户名</text>
+            <Input Value="@_account.Value" OnChange="e => SetAccount(e.Value)" Placeholder="例如 alice@example.com" />
+        </div>
+
+        <div class="row">
+            <text class="label">密钥</text>
+            <Input Value="@_secret.Value" OnChange="e => SetSecret(e.Value)" Placeholder="Base32 密钥" />
+        </div>
+
+        <div class="row">
+            <text class="label">算法</text>
+            <div class="segment">
+                <Button Variant="@(_algorithm.Value == TotpAlgorithm.Sha1 ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _algorithm.Value = TotpAlgorithm.Sha1; }">
+                    <text>SHA1</text>
+                </Button>
+                <Button Variant="@(_algorithm.Value == TotpAlgorithm.Sha256 ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _algorithm.Value = TotpAlgorithm.Sha256; }">
+                    <text>SHA256</text>
+                </Button>
+                <Button Variant="@(_algorithm.Value == TotpAlgorithm.Sha512 ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _algorithm.Value = TotpAlgorithm.Sha512; }">
+                    <text>SHA512</text>
+                </Button>
+            </div>
+        </div>
+
+        <div class="row">
+            <text class="label">位数</text>
+            <div class="segment">
+                <Button Variant="@(_digits.Value == 6 ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _digits.Value = 6; }">
+                    <text>6 位</text>
+                </Button>
+                <Button Variant="@(_digits.Value == 8 ? ButtonVariant.Default : ButtonVariant.Outline)"
+                        Size="ButtonSize.Sm"
+                        @onclick="e => { _digits.Value = 8; }">
+                    <text>8 位</text>
+                </Button>
+            </div>
+        </div>
+
+        <div class="row">
+            <text class="label">周期</text>
+            <div class="segment">
+                @foreach (var period in Periods)
+                {
+                    <Button @key="period"
+                            Variant="@(_period.Value == period ? ButtonVariant.Default : ButtonVariant.Outline)"
+                            Size="ButtonSize.Sm"
+                            @onclick="e => { _period.Value = period; }">
+                        <text>@(period) 秒</text>
+                    </Button>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (_replaceTargetId.Value is not null)
+    {
+        <div class="replace">
+            <text class="replace-text">已存在同名条目「@(_replaceLabel.Value)」，可以替换它的密钥与参数。</text>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="e => { _ = ReplaceAsync(); }" Disabled="@Store.Busy.Value">
+                <text>替换</text>
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Sm" @onclick="e => { _replaceTargetId.Value = null; }">
+                <text>取消</text>
+            </Button>
+        </div>
+    }
+
+    <Button @onclick="e => { _ = SaveAsync(); }" Disabled="@Store.Busy.Value" Class="save">
+        <text>保存</text>
+    </Button>
+</div>
+
+<style>
+.page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.form {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.segment {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.save {
+    width: 100%;
+}
+
+.replace {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.replace-text {
+    flex: 1;
+    font-size: 13px;
+    opacity: 0.85;
+}
+</style>
+
+@code {
+    static readonly int[] Periods = [30, 60, 90];
+
+    readonly State<string> _issuer = new(string.Empty);
+    readonly State<string> _account = new(string.Empty);
+    readonly State<string> _secret = new(string.Empty);
+    readonly State<TotpAlgorithm> _algorithm = new(TotpAlgorithm.Sha1);
+    readonly State<int> _digits = new(6);
+    readonly State<int> _period = new(30);
+    readonly State<bool> _editing = new(false);
+readonly State<string?> _replaceTargetId = new((string?)null);
+readonly State<string> _replaceLabel = new(string.Empty);
+
+    string? _editingId;
+
+    AppStore Store => AppStore.Instance;
+
+    protected override void OnMount()
+    {
+        _editingId = Store.RouteParam.Value;
+        if (_editingId is null)
+        {
+            return;
+        }
+
+        EntryItem? item = Store.Entries.Value.FirstOrDefault(e => e.Id == _editingId);
+        if (item is null)
+        {
+            return;
+        }
+
+        _editing.Value = true;
+        _issuer.Value = item.Title;
+        _account.Value = item.AccountName;
+        _secret.Value = Verikey.Core.Crypto.Base32.Encode(item.Secret);
+        _algorithm.Value = item.Algorithm;
+        _digits.Value = item.Digits;
+        _period.Value = item.Period;
+    }
+
+    void SetIssuer(string? value) => _issuer.Value = value ?? string.Empty;
+
+    void SetAccount(string? value) => _account.Value = value ?? string.Empty;
+
+    void SetSecret(string? value) => _secret.Value = value ?? string.Empty;
+
+    void Back()
+    {
+        Store.Route.Value = AppRoute.Vault;
+    }
+
+    async Task ReplaceAsync()
+    {
+        string? targetId = _replaceTargetId.Value;
+        if (targetId is null || Store.Busy.Value)
+        {
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = await Store.UpdateEntryAsync(
+                targetId,
+                _issuer.Value,
+                _account.Value,
+                _secret.Value,
+                _algorithm.Value,
+                _digits.Value,
+                _period.Value);
+
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "替换失败", true);
+                return;
+            }
+
+            _replaceTargetId.Value = null;
+            Store.ShowNotice("已替换");
+            Store.Route.Value = AppRoute.Vault;
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+
+    async Task SaveAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_secret.Value))
+        {
+            Store.ShowNotice("密钥不能为空", true);
+            return;
+        }
+
+        // 与 Flutter 版一致：添加前检查同名条目与相同密钥。
+        AppStore.DuplicateCheck duplicate = Store.CheckDuplicate(
+            _issuer.Value,
+            _account.Value,
+            _secret.Value,
+            _editingId);
+
+        if (duplicate == AppStore.DuplicateCheck.SameNameSameSecret
+            || duplicate == AppStore.DuplicateCheck.SecretUsedElsewhere)
+        {
+            Store.ShowNotice(AppStore.DescribeDuplicate(duplicate, _issuer.Value, _account.Value), true);
+            return;
+        }
+
+        if (duplicate == AppStore.DuplicateCheck.SameNameDifferentSecret)
+        {
+            EntryItem? existing = Store.FindSameNameEntry(_issuer.Value, _account.Value, _editingId);
+            _replaceTargetId.Value = existing?.Id;
+            _replaceLabel.Value = existing is null
+                ? $"{_issuer.Value}・{_account.Value}"
+                : $"{existing.Title}・{existing.AccountName}";
+            Store.ShowNotice("已存在同名条目，可选择替换其密钥与参数", true);
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = _editingId is null
+                ? await Store.AddEntryAsync(
+                    _issuer.Value,
+                    _account.Value,
+                    _secret.Value,
+                    _algorithm.Value,
+                    _digits.Value,
+                    _period.Value)
+                : await Store.UpdateEntryAsync(
+                    _editingId,
+                    _issuer.Value,
+                    _account.Value,
+                    _secret.Value,
+                    _algorithm.Value,
+                    _digits.Value,
+                    _period.Value);
+
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "保存失败", true);
+                return;
+            }
+
+            Store.ShowNotice(_editing.Value ? "已更新" : "已添加");
+            Store.Route.Value = AppRoute.Vault;
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+}

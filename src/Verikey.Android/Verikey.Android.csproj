@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.hugo.verikey</ApplicationId>
+    <ApplicationTitle>Verikey</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>2.0.0</ApplicationDisplayVersion>
+    <RootNamespace>Verikey.Android</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- 本机 Android SDK 根目录（命令行的 ANDROID_HOME 变量带引号，工具链无法识别，故显式指定） -->
+    <AndroidSdkDirectory>C:\Android</AndroidSdkDirectory>
+    <!-- Android 打包时只保留 arm64 -->
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwAUI.Android.App" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Markup" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Shadcn" Version="0.3.10" />
+    <PackageReference Include="AwAUI.Icons.Lucide" Version="0.3.10" />
+
+    <!-- SQLite 原生库（Microsoft.Data.Sqlite 在 Android 上需要） -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.11" />
+
+    <!-- 生物识别解锁（AndroidX.Biometric 的正确包名为 Xamarin.AndroidX.Biometric） -->
+    <PackageReference Include="Xamarin.AndroidX.Biometric" Version="1.1.0.33" />
+
+    <!-- SAF 目录访问（DocumentFile） -->
+    <PackageReference Include="Xamarin.AndroidX.DocumentFile" Version="1.1.0.4" />
+
+    <!-- 二维码解码：使用 ZXing.Net 核心库配合 Android 相机 API 自行取帧解码 -->
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Verikey.Core\Verikey.Core.csproj" />
+    <ProjectReference Include="..\Verikey.App\Verikey.App.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,185 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => Back()">
+            <Icon Document="@LucideIcons.ChevronLeft" Size="18px" />
+        </Button>
+        <text class="title">@(_title.Value)</text>
+    </div>
+
+    <div class="body">
+        <div class="panel">
+            <text class="panel-title">二维码</text>
+            @if (_document.Value is not null)
+            {
+                <div class="qr-box">
+                    <Svg Document="@_document.Value" Class="qr-svg" />
+                </div>
+            }
+            else
+            {
+                <text class="hint">二维码不可用。</text>
+            }
+            <text class="hint">用其他验证器扫描即可导入该条目。</text>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">otpauth 链接</text>
+            <text class="value">@(_uri.Value)</text>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="e => { _ = CopyUriAsync(); }">
+                <text>复制链接</text>
+            </Button>
+        </div>
+
+        <div class="panel">
+            <text class="panel-title">密钥（Base32）</text>
+            <text class="value">@(_secret.Value)</text>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Sm" @onclick="e => { _ = CopySecretAsync(); }">
+                <text>复制密钥</text>
+            </Button>
+        </div>
+    </div>
+</div>
+
+<style>
+.page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+.value {
+    font-size: 12px;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.qr-box {
+    align-self: center;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: calc(var(--radius) * 1);
+}
+
+.qr-svg {
+    width: 240px;
+    height: 240px;
+}
+</style>
+
+@code {
+    readonly State<string> _title = new(string.Empty);
+    readonly State<string> _uri = new(string.Empty);
+    readonly State<string> _secret = new(string.Empty);
+    readonly State<AwAUI.Svg.SvgDocument?> _document = new((AwAUI.Svg.SvgDocument?)null);
+
+    AppStore Store => AppStore.Instance;
+
+    protected override void OnMount()
+    {
+        string id = Store.RouteParam.Value ?? string.Empty;
+        EntryItem? entry = Store.Entries.Value.FirstOrDefault(e => e.Id == id);
+        if (entry is null)
+        {
+            Store.ShowNotice("条目不存在", true);
+            return;
+        }
+
+        _title.Value = entry.Title;
+        _secret.Value = Verikey.Core.Crypto.Base32.Encode(entry.Secret);
+
+        string uri = new Verikey.Core.Totp.OtpAuthData(
+            Verikey.Core.Totp.OtpType.Totp,
+            entry.Issuer,
+            entry.AccountName,
+            entry.Secret,
+            entry.Algorithm,
+            entry.Digits,
+            entry.Period,
+            -1).ToUri();
+
+        _uri.Value = uri;
+
+        try
+        {
+            _document.Value = AwAUI.Svg.SvgDocument.Parse(Verikey.Core.Totp.QrCodeRenderer.ToSvg(uri));
+        }
+        catch (System.Exception ex)
+        {
+            Store.ShowNotice($"二维码生成失败：{ex.Message}", true);
+        }
+    }
+
+    void Back()
+    {
+        Store.Route.Value = AppRoute.Vault;
+    }
+
+    async Task CopyUriAsync()
+    {
+        if (_uri.Value.Length == 0)
+        {
+            return;
+        }
+
+        bool ok = await Store.CopyCodeAsync(_uri.Value);
+        Store.ShowNotice(ok ? "已复制链接" : "复制失败", !ok);
+    }
+
+    async Task CopySecretAsync()
+    {
+        if (_secret.Value.Length == 0)
+        {
+            return;
+        }
+
+        bool ok = await Store.CopyCodeAsync(_secret.Value);
+        Store.ShowNotice(ok ? "已复制密钥" : "复制失败", !ok);
+    }
+}

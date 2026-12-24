@@ -1,0 +1,103 @@
+{
+  "argon2id": {
+    "password": "correct horse battery staple",
+    "salt": "000102030405060708090a0b0c0d0e0f",
+    "memoryKb": 65536,
+    "iterations": 3,
+    "parallelism": 2,
+    "hashLength": 32,
+    "derived": "c2b1508b0add7887a11a9a96f1a47225cb40bfa06e7570ff73a41418b2a15d61"
+  },
+  "sm3": {
+    "input": "616263",
+    "digest": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0"
+  },
+  "sm3Hmac": {
+    "key": "00112233445566778899aabbccddeeff",
+    "data": "766572696b657920696e7465726f7020636865636b",
+    "mac": "523971817f3467bdcc4aede4a94798bc31d82da4e358d1198efda63cf98260f5"
+  },
+  "hkdfSm3": {
+    "ikm": "0f0e0d0c0b0a09080706050403020100",
+    "salt": "0000000000000000000000000000000000000000000000000000000000000000",
+    "info": "656e63766572",
+    "length": 16,
+    "output": "9454d0b7757b489b252ae2850ae3f136"
+  },
+  "sm4CtrHmacSm3": {
+    "key": "0123456789abcdeffedcba9876543210",
+    "macKey": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+    "nonce": "aabbccddeeff001122334455",
+    "aad": "656e7472792d616164",
+    "plaintext": "566572696b657920e59bbde5af86e4ba92e9809ae6b58be8af95207061796c6f6164",
+    "ciphertext": "b8cb4053c5aac3dd28d64a2e0b965dac301bb46eb4c657cebf6bdfd9199d2725c608",
+    "mac": "54c293828d940ad6b481224ad0754f9d17ff9d8b457697520e921f66ca0898e9"
+  },
+  "aeadWrapV3": {
+    "masterKey": "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899",
+    "nonce": "6ba3937218946a46b4789c70",
+    "ciphertext": "8f1b19c3cbfcb002bbba874c9dbe140c",
+    "mac": "babf7b9ef9ab5b2f83dd296b97268c364ac3fb24bc5ad45a923fe986ac60eb56"
+  },
+  "aeadBackupV3": {
+    "masterKey": "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899",
+    "nonce": "44a372b2b0c7c7baf2ce0a3b",
+    "ciphertext": "5d95c3a66978428729b37fd3bb00",
+    "mac": "4b7e12a85bb10675af24221230caaa197e0a567fcffc1a126cea497320afe960"
+  },
+  "aeadEntry": {
+    "masterKey": "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899",
+    "entryId": "9f1a2b3c-4d5e-6f70-8192-a3b4c5d6e7f8",
+    "nonce": "928d3ff703619172f085719c",
+    "ciphertext": "4b8b7f4993854da2103e638e04f6832e",
+    "mac": "79500539001417708cbdb19df9335a708142503754e31b3757712ddf9d74a051"
+  },
+  "base32": {
+    "input": "0102030405060708090a0b0c0d0e0f10",
+    "encoded": "AEBAGBAFAYDQQCIKBMGA2DQPCA",
+    "decoded": "0102030405060708090a0b0c0d0e0f10"
+  },
+  "totp": {
+    "secretBase32": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+    "digits": 8,
+    "algorithm": "SHA1",
+    "codes": [
+      {
+        "unixSeconds": 59,
+        "code": "94287082"
+      },
+      {
+        "unixSeconds": 1111111109,
+        "code": "07081804"
+      },
+      {
+        "unixSeconds": 1111111111,
+        "code": "14050471"
+      },
+      {
+        "unixSeconds": 1234567890,
+        "code": "89005924"
+      },
+      {
+        "unixSeconds": 2000000000,
+        "code": "69279037"
+      },
+      {
+        "unixSeconds": 20000000000,
+        "code": "65353130"
+      }
+    ]
+  },
+  "otpauth": {
+    "uri": "otpauth://totp/Example%20Inc:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example%20Inc&algorithm=SHA256&digits=8&period=60",
+    "type": "totp",
+    "issuer": "Example Inc",
+    "accountName": "alice@example.com",
+    "secretBase32": "JBSWY3DPEHPK3PXP",
+    "algorithm": "SHA256",
+    "digits": 8,
+    "period": 60,
+    "counter": 0,
+    "roundTripUri": "otpauth://totp/Example%20Inc:alice%40example.com?secret=JBSWY3DPEHPK3PXP&algorithm=SHA256&digits=8&issuer=Example%20Inc&period=60"
+  }
+}

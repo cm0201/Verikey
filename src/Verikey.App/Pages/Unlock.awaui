@@ -1,0 +1,159 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <text class="logo">🔓</text>
+    <text class="title">解锁</text>
+    <text class="hint">请输入解锁密码</text>
+
+    <div class="field">
+        <Input Value="@_password.Value"
+               OnChange="e => SetPassword(e.Value)"
+               InputType="password"
+               IsSensitive="@true"
+               Placeholder="解锁密码"
+               Disabled="@Store.Busy.Value" />
+    </div>
+
+    @if (Store.LockoutRemaining.Value > 0)
+    {
+        <text class="error">已锁定，请等待 @(Store.LockoutRemaining.Value) 秒后重试</text>
+    }
+    else if (Store.FailedAttempts.Value > 0)
+    {
+        <text class="error">已失败 @(Store.FailedAttempts.Value) 次</text>
+    }
+
+    @if (Store.Busy.Value)
+    {
+        <text class="hint">正在验证，请稍候（约 3-5 秒）...</text>
+    }
+
+    <Button @onclick="e => { _ = UnlockAsync(); }" Disabled="@Store.Busy.Value" Class="submit">
+        <text>解锁</text>
+    </Button>
+
+    @if (Store.BiometricEnabled.Value)
+    {
+        <Button Variant="ButtonVariant.Outline" @onclick="e => { _ = UnlockBiometricAsync(); }" Disabled="@Store.Busy.Value" Class="submit">
+            <text>使用指纹解锁</text>
+        </Button>
+    }
+</div>
+
+<style>
+.page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px 24px;
+}
+
+.logo {
+    font-size: 56px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.hint {
+    font-size: 13px;
+    opacity: 0.7;
+    text-align: center;
+    max-width: 320px;
+}
+
+.error {
+    font-size: 13px;
+    color: var(--destructive);
+    text-align: center;
+}
+
+.field {
+    width: 100%;
+    max-width: 340px;
+}
+
+.submit {
+    width: 100%;
+    max-width: 340px;
+}
+</style>
+
+@code {
+    readonly State<string> _password = new(string.Empty);
+
+    AppStore Store => AppStore.Instance;
+
+    protected override void OnMount()
+    {
+        // 与 Flutter 版一致：进入解锁页自动弹出一次系统生物识别提示，
+        // 用户取消后仍可点击下方按钮重试。
+        if (Store.BiometricEnabled.Value && !Store.Busy.Value)
+        {
+            _ = UnlockBiometricAsync();
+        }
+    }
+
+    void SetPassword(string? value)
+    {
+        _password.Value = value ?? string.Empty;
+    }
+
+    async Task UnlockAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        if (_password.Value.Length == 0)
+        {
+            Store.ShowNotice("请输入解锁密码", true);
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = await Store.UnlockAsync(_password.Value);
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "解锁失败", true);
+                return;
+            }
+
+            _password.Value = string.Empty;
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+
+    async Task UnlockBiometricAsync()
+    {
+        if (Store.Busy.Value)
+        {
+            return;
+        }
+
+        Store.Busy.Value = true;
+        try
+        {
+            Verikey.Core.Utils.Result<bool> result = await Store.UnlockWithBiometricAsync();
+            if (!result.IsSuccess)
+            {
+                Store.ShowNotice(result.Error ?? "生物识别解锁失败", true);
+            }
+        }
+        finally
+        {
+            Store.Busy.Value = false;
+        }
+    }
+}

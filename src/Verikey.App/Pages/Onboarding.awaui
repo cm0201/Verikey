@@ -1,0 +1,185 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <text class="title">使用说明与免责声明</text>
+
+    <div class="banner">
+        <text class="banner-text">请完整阅读下方内容。阅读到底之后才能点击「我已阅读并同意」。</text>
+    </div>
+
+    <div class="scroll" @onscroll="e => OnScroll(e)" @ref="_scrollRef">
+        <text class="content">@UsageNotice.Content</text>
+    </div>
+
+    @if (!_reachedBottom.Value)
+    {
+        <text class="hint">请先滚动阅读完整内容，直到底部再同意</text>
+    }
+
+    <div class="actions">
+        <Button Variant="ButtonVariant.Outline" @onclick="e => { _showReject.Value = true; }" Class="action">
+            <text>不同意并退出</text>
+        </Button>
+        <Button @onclick="e => { _ = NextAsync(); }" Disabled="@(!_reachedBottom.Value)" Class="action">
+            <text>我已阅读并同意</text>
+        </Button>
+    </div>
+</div>
+
+<AlertDialog Open="@_showReject.Value" OpenChanged="v => { _showReject.Value = v; }">
+    <AlertDialogContent>
+        <AlertDialogHeader>
+            <AlertDialogTitle>确定要退出吗？</AlertDialogTitle>
+            <AlertDialogDescription>不同意本说明将无法使用本应用。你可以随时重新打开应用再次阅读，确认后我们会直接关闭应用。</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+            <AlertDialogCancel>
+                <text>再看看</text>
+            </AlertDialogCancel>
+            <AlertDialogAction OnClick="e => Reject()">
+                <text>确认退出</text>
+            </AlertDialogAction>
+        </AlertDialogFooter>
+    </AlertDialogContent>
+</AlertDialog>
+
+<style>
+.page {
+    flex: 1;
+    /* 允许页面在窗口内收缩，否则滚动区会把底部按钮顶出可视范围。 */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.banner {
+    padding: 12px;
+    border-radius: calc(var(--radius) * 1);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+}
+
+.banner-text {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scroll {
+    flex: 1;
+    /* 滚动容器必须允许收缩到内容高度以下，否则内容会撑开并顶走底部按钮。 */
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+    border-radius: calc(var(--radius) * 1);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+}
+
+.content {
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.hint {
+    font-size: 12px;
+    opacity: 0.65;
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.action {
+    flex: 1;
+}
+</style>
+
+@code {
+    readonly State<bool> _reachedBottom = new(false);
+    readonly State<bool> _showReject = new(false);
+
+    readonly AwAUI.UI.Ref<AwAUI.UI.Element> _scrollRef = new();
+
+    AppStore Store => AppStore.Instance;
+
+    protected override void OnMount()
+    {
+        // 内容不足一屏时没有滚动事件，等布局稳定后直接放行，避免用户被卡住。
+        this.Root?.Clock?.Schedule(TimeSpan.FromMilliseconds(300), CheckContentFits);
+    }
+
+    /// <summary>滚动事件：到达底部才允许同意。</summary>
+    void OnScroll(AwAUI.UI.ScrollEvent e)
+    {
+        UpdateReachBottom(e.Controller);
+    }
+
+    /// <summary>检查内容是否装得下，装得下就视为已读完。</summary>
+    void CheckContentFits()
+    {
+        AwAUI.UI.ScrollController? controller = _scrollRef.Current?.ScrollController;
+        if (controller is null)
+        {
+            _reachedBottom.Value = true;
+            return;
+        }
+
+        if (controller.ContentSize.Height <= controller.ViewportSize.Height)
+        {
+            _reachedBottom.Value = true;
+        }
+    }
+
+    /// <summary>根据滚动位置更新是否已读到底。</summary>
+    void UpdateReachBottom(AwAUI.UI.ScrollController? controller)
+    {
+        if (_reachedBottom.Value || controller is null)
+        {
+            return;
+        }
+
+        double max = controller.MaxOffset.Y;
+        if (max <= 0)
+        {
+            _reachedBottom.Value = true;
+            return;
+        }
+
+        if (controller.Offset.Y >= max - 1)
+        {
+            _reachedBottom.Value = true;
+        }
+    }
+
+    void Reject()
+    {
+        _showReject.Value = false;
+        Store.ExitApp?.Invoke();
+    }
+
+    async Task NextAsync()
+    {
+        if (!_reachedBottom.Value)
+        {
+            return;
+        }
+
+        await Store.CompleteOnboardingAsync();
+        Store.Route.Value = Store.LockState.Value == LockState.SetupRequired
+            ? AppRoute.Setup
+            : AppRoute.Unlock;
+    }
+}

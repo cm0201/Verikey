@@ -1,0 +1,1018 @@
+##### ASSEMBLY AwAUI.Shadcn
+TYPE AwAUI.Shadcn.Accordion :: Children, Class, Collapsible, DefaultValue, DefaultValues, Dir, Disabled, HeadingLevel, Multiple, OnValueChange, OnValuesChange, Orientation, Rest, Value, ValueChanged, Values, ValuesChanged :: EVT 
+TYPE AwAUI.Shadcn.AccordionContent :: Children, Class, ForceMount, Rest :: EVT 
+TYPE AwAUI.Shadcn.AccordionItem :: Children, Class, Disabled, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.AccordionTrigger :: AsChild, Children, Class, Disabled, HeadingLevel, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.AiContext :: Children, Class, Label, MaxTokens, Rest, UsedTokens :: EVT 
+TYPE AwAUI.Shadcn.AiContextRow :: Class, Label, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.AiTask :: Children, Class, DefaultOpen, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.AiTaskContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AiTaskItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AiTaskItemFile :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AiTaskTrigger :: Class, Rest, Title :: EVT 
+TYPE AwAUI.Shadcn.Alert :: Children, Class, Ref, Rest, Style, Variant :: EVT 
+TYPE AwAUI.Shadcn.AlertAction :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AlertDescription :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AlertDialog :: Children, DefaultOpen, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogAction :: AsChild, Children, Class, Disabled, OnClick, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogCancel :: AsChild, Children, Class, Disabled, OnClick, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogContent :: Children, Class, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, Size :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogMedia :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogOverlay :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogPortal :: Children, ZOrder :: EVT 
+ENUM AwAUI.Shadcn.AlertDialogSize: Default, Sm
+TYPE AwAUI.Shadcn.AlertDialogTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertDialogTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AlertTitle :: Children, Class, Ref, Rest, Style :: EVT 
+ENUM AwAUI.Shadcn.AlertVariant: Default, Destructive
+TYPE AwAUI.Shadcn.Artifact :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ArtifactActions :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ArtifactContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ArtifactDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ArtifactHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ArtifactTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AspectRatio :: Children, Class, Ratio, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.Attachment :: Children, Class, Orientation, Rest, Size, State :: EVT 
+TYPE AwAUI.Shadcn.AttachmentAction :: Children, Class, Disabled, OnClick, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.AttachmentActions :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AttachmentContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AttachmentDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AttachmentGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AttachmentMedia :: Children, Class, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.AttachmentMediaVariant: Icon, Image
+ENUM AwAUI.Shadcn.AttachmentOrientation: Horizontal, Vertical
+ENUM AwAUI.Shadcn.AttachmentSize: Default, Sm, Xs
+ENUM AwAUI.Shadcn.AttachmentState: Idle, Uploading, Processing, Error, Done
+TYPE AwAUI.Shadcn.AttachmentTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.AttachmentTrigger :: AsChild, Children, Class, Disabled, OnClick, Rest :: EVT 
+TYPE AwAUI.Shadcn.Avatar :: Children, Class, Ref, Rest, Size, Style :: EVT 
+TYPE AwAUI.Shadcn.AvatarBadge :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AvatarFallback :: Children, Class, DelayMs, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AvatarGroup :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AvatarGroupCount :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.AvatarImage :: Alt, Class, OnLoadingStatusChange, Ref, Rest, Source, Style :: EVT 
+ENUM AwAUI.Shadcn.AvatarSize: Default, Sm, Lg
+TYPE AwAUI.Shadcn.Badge :: AsChild, Children, Class, Ref, Rest, Style, Variant :: EVT 
+ENUM AwAUI.Shadcn.BadgeVariant: Default, Secondary, Destructive, Outline, Ghost, Link
+TYPE AwAUI.Shadcn.Breadcrumb :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbEllipsis :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbLink :: AsChild, Children, Class, Disabled, Href, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbList :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbPage :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BreadcrumbSeparator :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Bubble :: Align, Children, Class, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.BubbleAlign: Start, End
+TYPE AwAUI.Shadcn.BubbleContent :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BubbleGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.BubbleReactions :: Align, Children, Class, Rest, Side :: EVT 
+ENUM AwAUI.Shadcn.BubbleSide: Top, Bottom
+ENUM AwAUI.Shadcn.BubbleVariant: Default, Secondary, Muted, Tinted, Outline, Ghost, Destructive
+TYPE AwAUI.Shadcn.Button :: AsChild, Children, Class, Disabled, Id, Loading, OnClick, Ref, Rest, Size, Type, Variant :: EVT 
+TYPE AwAUI.Shadcn.ButtonGroup :: Children, Class, Orientation, Rest :: EVT 
+ENUM AwAUI.Shadcn.ButtonGroupOrientation: Horizontal, Vertical
+TYPE AwAUI.Shadcn.ButtonGroupSeparator :: Class, Decorative, Orientation, Rest :: EVT 
+TYPE AwAUI.Shadcn.ButtonGroupText :: AsChild, Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.ButtonSize: Default, Xs, Sm, Lg, Icon, IconXs, IconSm, IconLg
+ENUM AwAUI.Shadcn.ButtonVariant: Default, Destructive, Outline, Secondary, Ghost, Link
+TYPE AwAUI.Shadcn.Calendar :: CaptionLayout, Children, Class, Culture, DefaultDisplayDate, DefaultMonth, DefaultRangeEnd, DefaultRangeStart, DefaultSelectedDate, DefaultSelectedDates, Dir, Disabled, DisabledDates, DisplayDate, DisplayDateChanged, FirstDayOfWeek, FromDate, FromYear, IsDateDisabled, IsRangeControlled, IsSelectedDateControlled, IsSelectedDatesControlled, MaxDate, MinDate, Month, MonthChanged, NumberOfMonths, OnMonthChange, OnRangeChange, OnSelect, OnSelectedDateChange, OnSelectedDatesChange, RangeChanged, RangeEnd, RangeStart, Ref, Required, Rest, SelectedDate, SelectedDateChanged, SelectedDates, SelectedDatesChanged, SelectionMode, ShowOutsideDays, ShowWeekNumber, ShowWeekNumbers, ShowYearNavigation, ToDate, ToYear, WeekStartsOn :: EVT 
+ENUM AwAUI.Shadcn.CalendarCaptionLayout: Default, Dropdown, DropdownMonths, DropdownYears
+TYPE AwAUI.Shadcn.CalendarGrid :: Class, MonthOffset, Rest :: EVT 
+TYPE AwAUI.Shadcn.CalendarNavigation :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CalendarRange :: End, IsComplete, Start :: EVT 
+ENUM AwAUI.Shadcn.CalendarSelectionMode: Single, Multiple, Range
+TYPE AwAUI.Shadcn.Card :: Children, Class, Ref, Rest, Size, Style :: EVT 
+TYPE AwAUI.Shadcn.CardAction :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.CardContent :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.CardDescription :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.CardFooter :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.CardHeader :: Children, Class, Ref, Rest, Style :: EVT 
+ENUM AwAUI.Shadcn.CardSize: Default, Sm
+TYPE AwAUI.Shadcn.CardTitle :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.Carousel :: Children, Class, DefaultIndex, Dir, Index, IndexChanged, Loop, OnIndexChange, Orientation, Ref, Rest, SetApi, SlidesPerView, SlidesToScroll :: EVT 
+TYPE AwAUI.Shadcn.CarouselApi :: CanScrollNext, CanScrollPrev, ScrollSnapCount, SelectedScrollSnap :: EVT Selected
+TYPE AwAUI.Shadcn.CarouselContent :: Children, Class, OuterClass, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.CarouselDots :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CarouselItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CarouselNext :: Class, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.CarouselPrevious :: Class, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.ChainOfThought :: Children, Class, DefaultOpen, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChainOfThoughtContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChainOfThoughtHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChainOfThoughtStep :: Children, Class, Description, Label, Rest, Status :: EVT 
+TYPE AwAUI.Shadcn.Chart :: Children, Class, Config, Curved, Height, InnerRadiusRatio, Kind, Labels, OnHoverChange, OnPointClick, OnSliceClick, PreserveAspectRatio, Rest, Series, ShowAxis, ShowGrid, ShowLegend, ShowYAxis, Stacked, TooltipIndicator, TooltipRenderer, ValueFormatter :: EVT 
+TYPE AwAUI.Shadcn.ChartConfig :: Color, Label :: EVT 
+TYPE AwAUI.Shadcn.ChartContainer :: Children, Class, Config, Rest :: EVT 
+ENUM AwAUI.Shadcn.ChartKind: Line, Bar, Area, Pie, Donut, Radar
+TYPE AwAUI.Shadcn.ChartLegend :: Children, Class, Config, Items, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChartLegendContent :: Children, Class, Config, Items, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChartSeries :: Color, Name, Values :: EVT 
+TYPE AwAUI.Shadcn.ChartTooltipContent :: Children, Class, HideIndicator, HideLabel, Indicator, Items, Label, Rest :: EVT 
+ENUM AwAUI.Shadcn.ChartTooltipIndicator: Dot, Line, Dashed
+TYPE AwAUI.Shadcn.ChartTooltipItem :: Color, FormattedValue, Label, Name, Value :: EVT 
+TYPE AwAUI.Shadcn.ChartTooltipPayload :: Index, Items, Label :: EVT 
+TYPE AwAUI.Shadcn.Chat :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChatFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChatHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ChatMessages :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Checkbox :: Checked, CheckedChanged, Class, DefaultChecked, Disabled, Id, Indeterminate, IndeterminateChanged, Invalid, Name, OnCheckedChange, OnClick, Ref, Required, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.Checkpoint :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CheckpointTrigger :: Class, Label, OnClick, Rest :: EVT 
+TYPE AwAUI.Shadcn.CodeBlock :: Children, Class, Code, FileName, HighlightLines, Language, MaxHeight, OnCopy, Rest, ShowCopy, ShowLineNumbers, StartingLineNumber, SyntaxHighlight, Wrap :: EVT 
+TYPE AwAUI.Shadcn.Collapsible :: Children, Class, DefaultOpen, Disabled, OnOpenChange, Open, OpenChanged, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.CollapsibleContent :: Children, Class, ForceMount, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.CollapsibleTrigger :: AsChild, Children, Class, Disabled, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.Combobox :: Align, Children, Class, Clearable, DefaultOpen, DefaultValue, DefaultValues, Disabled, Filter, Id, Invalid, Loop, Multiple, OnOpenChange, OnValueChange, OnValuesChange, Open, OpenChanged, Placeholder, PopupClass, Ref, Rest, ShowClear, Side, SideOffset, Value, ValueChanged, Values, ValuesChanged :: EVT 
+TYPE AwAUI.Shadcn.ComboboxEmpty :: Children, Class, Rest, Text :: EVT 
+TYPE AwAUI.Shadcn.ComboboxGroup :: Children, Class, Label, Rest :: EVT 
+TYPE AwAUI.Shadcn.ComboboxItem :: Children, Class, Disabled, Id, Keywords, OnSelect, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.ComboboxSeparator :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Command :: Children, Class, Filter, Loop, Rest, ShouldFilter, VimBindings :: EVT 
+TYPE AwAUI.Shadcn.CommandDialog :: Children, Class, DefaultOpen, Description, Filter, Loop, Modal, OnOpenChange, Open, OpenChanged, Rest, ShouldFilter, ShowCloseButton, Title, VimBindings :: EVT 
+TYPE AwAUI.Shadcn.CommandEmpty :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CommandGroup :: Children, Class, ForceMount, Heading, Rest :: EVT 
+TYPE AwAUI.Shadcn.CommandInput :: Class, DefaultValue, Disabled, OnValueChange, Placeholder, Ref, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.CommandItem :: Children, Class, Disabled, ForceMount, Id, Keywords, OnSelect, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.CommandList :: Children, Class, Id, Rest :: EVT 
+TYPE AwAUI.Shadcn.CommandLoading :: Children, Class, Label, Progress, Rest :: EVT 
+TYPE AwAUI.Shadcn.CommandSeparator :: AlwaysRender, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.CommandShortcut :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Confirmation :: Children, Class, Rest, State :: EVT 
+TYPE AwAUI.Shadcn.ConfirmationAccepted :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ConfirmationActions :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ConfirmationRejected :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ConfirmationRequest :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.ConfirmationState: ApprovalRequested, Approved, Rejected
+TYPE AwAUI.Shadcn.ConfirmationTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContainsFilterFn ::  :: EVT 
+TYPE AwAUI.Shadcn.ContextMenu :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuCheckboxItem :: Checked, CheckedChanged, Children, Class, DefaultChecked, Disabled, Indeterminate, OnSelect, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Loop, OnCloseAutoFocus, OnEscapeKeyDown, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, Side, SideOffset, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuItem :: Children, Class, Destructive, Disabled, Inset, OnSelect, Rest, Variant :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuLabel :: Children, Class, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuPortal :: Children :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuRadioGroup :: Children, Class, DefaultValue, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuRadioItem :: Children, Class, Disabled, OnSelect, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuSeparator :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuShortcut :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuSub :: Children, DefaultOpen, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuSubContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Rest, SideOffset :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuSubTrigger :: Children, Class, Disabled, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.ContextMenuTrigger :: AsChild, Children, Class, LongPressDelay, LongPressTolerance, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.CustomDataTableFilterFn :: Predicate :: EVT 
+ENUM AwAUI.Shadcn.DataTableColumnAlign: Start, Center, End
+TYPE AwAUI.Shadcn.DataTableColumn`1 :: Align, Cell, Class, EnableHiding, EnableSorting, Filter, FilterFn, FilterValue, Header, HeaderClass, HeaderRenderer, Key, Meta, SortComparer, SortComparison, SortValue, Sortable, Value, Visible, Width :: EVT 
+TYPE AwAUI.Shadcn.DataTableFilterFn :: IsCustom :: EVT 
+TYPE AwAUI.Shadcn.DataTableModel`1 :: CanNext, CanPrevious, ColumnFilters, Columns, EnableMultiSort, FilteredCount, FilteredRows, GlobalFilter, HasActiveFilters, IsAllRowsSelected, IsPageAllSelected, IsPageIndeterminate, IsSomeRowsSelected, PageCount, PageIndex, PageRows, PageSize, Rows, SelectedCount, SelectedKeys, SortColumn, SortColumnKey, SortDescriptors, SortDirection, SortedRows, TotalCount, VisibleColumns :: EVT Changed
+ENUM AwAUI.Shadcn.DataTableSelectionScope: Global, Page
+TYPE AwAUI.Shadcn.DataTableSortDescriptor :: ColumnKey, Direction, Precedence :: EVT 
+ENUM AwAUI.Shadcn.DataTableSortDirection: None, Ascending, Descending
+TYPE AwAUI.Shadcn.DataTableValueComparer ::  :: EVT 
+TYPE AwAUI.Shadcn.DataTable`1 :: Caption, Class, Columns, ColumnsLabel, EmptyContent, FilterPlaceholder, Filterable, Label, Loading, LoadingContent, Model, OnRowClick, OnRowDoubleClick, OnStateChange, PageSize, PageSizes, Paginated, Ref, Rest, RowKey, Rows, SelectAllScope, Selectable, ShowColumnFilters, ShowColumnVisibility, StateChanged, ToolbarContent :: EVT 
+TYPE AwAUI.Shadcn.DatePicker :: Align, CaptionLayout, Class, ClearLabel, CloseOnSelect, CollisionPadding, ContentLabel, Culture, DefaultDisplayDate, DefaultOpen, DefaultRangeEnd, DefaultRangeStart, DefaultSelectedDate, DefaultSelectedDates, Dir, Disabled, DisabledDates, FirstDayOfWeek, Format, FromDate, FromYear, Id, Invalid, IsDateDisabled, IsRangeControlled, IsSelectedDateControlled, IsSelectedDatesControlled, MaxDate, MinDate, Mode, Month, MonthChanged, NumberOfMonths, OnOpenChange, OnRangeChange, OnSelect, OnSelectedDateChange, OnSelectedDatesChange, Open, OpenChanged, Placeholder, Presets, RangeChanged, RangeEnd, RangeFormat, RangePlaceholder, RangeSeparator, RangeStart, Ref, Rest, SelectedDate, SelectedDateChanged, SelectedDates, SelectedDatesChanged, ShowClear, ShowOutsideDays, ShowWeekNumbers, ShowYearNavigation, Side, SideOffset, ToDate, ToYear, WeekStartsOn :: EVT 
+TYPE AwAUI.Shadcn.DatePickerPreset :: Date, Label, Range :: EVT 
+TYPE AwAUI.Shadcn.Dialog :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.DialogClose :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DialogContent :: Children, Class, CloseLabel, CloseOnEscape, CloseOnOutsideClick, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, ShowCloseButton, Size :: EVT 
+TYPE AwAUI.Shadcn.DialogDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DialogFooter :: Children, Class, Rest, ShowCloseButton :: EVT 
+TYPE AwAUI.Shadcn.DialogHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DialogOverlay :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DialogPortal :: Children, ZOrder :: EVT 
+ENUM AwAUI.Shadcn.DialogSize: Default, Sm, Lg, Xl, Full
+TYPE AwAUI.Shadcn.DialogTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DialogTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DirectionProvider :: Children, Class, Dir, Rest :: EVT 
+TYPE AwAUI.Shadcn.Drawer :: ActiveSnapPoint, Children, DefaultOpen, Direction, Dismissible, Modal, OnActiveSnapPointChange, OnOpenChange, Open, OpenChanged, SnapPoints :: EVT 
+TYPE AwAUI.Shadcn.DrawerClose :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerContent :: Children, Class, CloseLabel, DragToDismiss, HandleOnly, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, ShowCloseButton, Side :: EVT 
+TYPE AwAUI.Shadcn.DrawerDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerOverlay :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerPortal :: Children, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.DrawerTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DrawerTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenu :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuCheckboxItem :: Checked, CheckedChanged, Children, Class, DefaultChecked, Disabled, Indeterminate, OnSelect, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Loop, OnCloseAutoFocus, OnEscapeKeyDown, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, Side, SideOffset, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuItem :: Children, Class, Destructive, Disabled, Inset, OnSelect, Rest, Variant :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuLabel :: Children, Class, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuPortal :: Children, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuRadioGroup :: Children, Class, DefaultValue, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuRadioItem :: Children, Class, Disabled, OnSelect, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuSeparator :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuShortcut :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuSub :: Children, DefaultOpen, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuSubContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Rest, SideOffset :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuSubTrigger :: Children, Class, Disabled, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.DropdownMenuTrigger :: AsChild, Children, Class, Disabled, Rest :: EVT 
+TYPE AwAUI.Shadcn.Empty :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.EmptyContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.EmptyDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.EmptyHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.EmptyMedia :: Children, Class, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.EmptyMediaVariant: Default, Icon
+TYPE AwAUI.Shadcn.EmptyTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.EqualsFilterFn ::  :: EVT 
+TYPE AwAUI.Shadcn.Field :: Children, Class, Disabled, Invalid, Orientation, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldError :: Children, Class, Errors, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldLabel :: Children, Class, For, Id, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldLegend :: Children, Class, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.FieldLegendVariant: Legend, Label
+ENUM AwAUI.Shadcn.FieldOrientation: Vertical, Horizontal, Responsive
+TYPE AwAUI.Shadcn.FieldSeparator :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldSet :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FieldTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FileTree :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FileTreeFile :: Class, Name, OnClick, Rest, Selected :: EVT 
+TYPE AwAUI.Shadcn.FileTreeFolder :: Children, Class, DefaultOpen, Name, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.Form :: Children, Controller, OnInvalid, OnSubmit, OnSubmitAsync, OnValid, ValidationMode :: EVT 
+TYPE AwAUI.Shadcn.FormControl :: Children :: EVT 
+TYPE AwAUI.Shadcn.FormController :: ErrorCount, Fields, HasErrors, IsDirty, IsSubmitted, IsSubmitting, IsValid, OnSubmitAsync, Revision, SubmitCount, SubmitFailed, SubmitSucceeded, Submitted, ValidationMode :: EVT 
+TYPE AwAUI.Shadcn.FormDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FormField :: Children, DefaultValue, Name, ShouldUnregister, Validators, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.FormFieldState :: Error, HasError, IsDirty, IsSubmitted, IsTouched, Name, Value :: EVT 
+TYPE AwAUI.Shadcn.FormItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.FormLabel :: Children, Class, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.FormMessage :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.FormValidationMode: OnSubmit, OnBlur, OnChange, OnTouched
+TYPE AwAUI.Shadcn.FormValidator ::  :: EVT 
+TYPE AwAUI.Shadcn.FormValidators ::  :: EVT 
+TYPE AwAUI.Shadcn.HoverCard :: Children, CloseDelay, DefaultOpen, OnOpenChange, Open, OpenChanged, OpenDelay :: EVT 
+TYPE AwAUI.Shadcn.HoverCardContent :: Align, AlignOffset, ArrowPadding, AvoidCollisions, Children, Class, CollisionPadding, HideWhenDetached, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnPointerDownOutside, Rest, Side, SideOffset, Sticky, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.HoverCardTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.InlineCitation :: Children, Class, Rest, Snippet, Title, Url :: EVT 
+TYPE AwAUI.Shadcn.InlineCitationBadge :: Class, Label, Rest :: EVT 
+TYPE AwAUI.Shadcn.InlineCitationCard :: Children, Class, Rest, Snippet, Title, Url :: EVT 
+TYPE AwAUI.Shadcn.Input :: AutoCapitalize, AutoCorrect, AutoFocus, Class, DefaultValue, Disabled, EnterKeyHint, Id, InputMode, InputType, Invalid, IsSensitive, MaxLength, Name, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, Ref, Required, Rest, ShowSuggestions, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.InputGroup :: Children, Class, Disabled, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.InputGroupAddon :: Align, Children, Class, OnClick, Ref, Rest :: EVT 
+ENUM AwAUI.Shadcn.InputGroupAlign: InlineStart, InlineEnd, BlockStart, BlockEnd
+TYPE AwAUI.Shadcn.InputGroupButton :: Children, Class, Disabled, OnClick, Ref, Rest, Size, Variant :: EVT 
+ENUM AwAUI.Shadcn.InputGroupButtonSize: Xs, Sm, IconXs, IconSm
+TYPE AwAUI.Shadcn.InputGroupInput :: AutoFocus, Class, DefaultValue, Disabled, EnterKeyHint, Id, InputMode, InputType, Invalid, IsSensitive, MaxLength, Name, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, Ref, Required, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.InputGroupText :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.InputGroupTextarea :: AutoFocus, Class, DefaultValue, Disabled, Id, Invalid, MaxLength, Name, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, Ref, Required, Rest, Rows, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.InputOTP :: AriaLabel, AutoFocus, Children, Class, ContainerClass, DefaultValue, Disabled, Id, Invalid, Mask, MaxLength, Name, OnComplete, OnValueChange, Pattern, ReadOnly, Ref, Required, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.InputOTPGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.InputOTPSeparator :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.InputOTPSlot :: AriaLabel, Class, Id, Index, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.Item :: AsChild, Children, Class, Rest, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.ItemActions :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ItemMedia :: Children, Class, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.ItemMediaVariant: Default, Icon, Image
+TYPE AwAUI.Shadcn.ItemSeparator :: Class, Orientation, Rest :: EVT 
+ENUM AwAUI.Shadcn.ItemSize: Default, Sm, Xs
+TYPE AwAUI.Shadcn.ItemTitle :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.ItemVariant: Default, Outline, Muted
+TYPE AwAUI.Shadcn.Kbd :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.KbdGroup :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.Label :: Children, Class, For, Id, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.Marker :: AsChild, Children, Class, Rest, Variant :: EVT 
+TYPE AwAUI.Shadcn.MarkerContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MarkerIcon :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.MarkerVariant: Default, Separator, Border
+ENUM AwAUI.Shadcn.MenuItemVariant: Default, Destructive
+TYPE AwAUI.Shadcn.Menubar :: Children, Class, Dir, Loop, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarCheckboxItem :: Checked, CheckedChanged, Children, Class, DefaultChecked, Disabled, Indeterminate, OnSelect, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Loop, OnCloseAutoFocus, OnEscapeKeyDown, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, Side, SideOffset, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.MenubarGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarItem :: Children, Class, Destructive, Disabled, Inset, OnSelect, Rest, Variant :: EVT 
+TYPE AwAUI.Shadcn.MenubarLabel :: Children, Class, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarMenu :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.MenubarPortal :: Children :: EVT 
+TYPE AwAUI.Shadcn.MenubarRadioGroup :: Children, Class, DefaultValue, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.MenubarRadioItem :: Children, Class, Disabled, OnSelect, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.MenubarSeparator :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarShortcut :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarSub :: Children, DefaultOpen, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.MenubarSubContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, Rest, SideOffset :: EVT 
+TYPE AwAUI.Shadcn.MenubarSubTrigger :: Children, Class, Disabled, Inset, Rest :: EVT 
+TYPE AwAUI.Shadcn.MenubarTrigger :: Children, Class, Disabled, Rest :: EVT 
+TYPE AwAUI.Shadcn.Message :: Align, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageAction :: Children, Class, Disabled, Label, OnClick, Rest, ShowTooltip, Size, Variant :: EVT 
+TYPE AwAUI.Shadcn.MessageActions :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.MessageAlign: Start, End
+TYPE AwAUI.Shadcn.MessageAvatar :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageScroller :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.MessageScrollerButton :: Children, Class, Direction, Rest, Size, Smooth, Variant :: EVT 
+TYPE AwAUI.Shadcn.MessageScrollerContent :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.MessageScrollerDirection: Start, End
+TYPE AwAUI.Shadcn.MessageScrollerItem :: Children, Class, Rest, ScrollAnchor :: EVT 
+TYPE AwAUI.Shadcn.MessageScrollerProvider :: AutoFollow, Children :: EVT 
+TYPE AwAUI.Shadcn.MessageScrollerViewport :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ModelOption :: Badge, Id, Name, Provider :: EVT 
+TYPE AwAUI.Shadcn.ModelSelector :: Class, DefaultValue, Disabled, Models, Placeholder, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.NativeSelect :: Children, Class, DefaultValue, Disabled, Invalid, Name, OnValueChange, Required, Rest, Size, Value, ValueChanged, WrapperClass :: EVT 
+TYPE AwAUI.Shadcn.NativeSelectOptGroup :: Children, Class, Disabled, Label, Rest :: EVT 
+TYPE AwAUI.Shadcn.NativeSelectOption :: Children, Class, Disabled, Rest, TextValue, Value :: EVT 
+ENUM AwAUI.Shadcn.NativeSelectSize: Default, Sm
+TYPE AwAUI.Shadcn.NavigationMenu :: Children, Class, CloseDelayDuration, DefaultValue, DelayDuration, Dir, IsValueControlled, OnValueChange, Ref, Rest, SkipDelayDuration, Value, ValueChanged, Viewport :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, OnEscapeKeyDown, Rest, Side, SideOffset, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuIndicator :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuItem :: Children, Class, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuLink :: Active, AsChild, Children, Class, Href, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuList :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuTrigger :: Children, Class, Disabled, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.NavigationMenuViewport :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Pagination :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PaginationContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PaginationEllipsis :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PaginationItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PaginationLink :: AsChild, Children, Class, Disabled, Href, IsActive, OnClick, Ref, Rest, Size :: EVT 
+TYPE AwAUI.Shadcn.PaginationNext :: Children, Class, Disabled, Href, IsActive, OnClick, Ref, Rest, Size :: EVT 
+TYPE AwAUI.Shadcn.PaginationPrevious :: Children, Class, Disabled, Href, IsActive, OnClick, Ref, Rest, Size :: EVT 
+TYPE AwAUI.Shadcn.Plan :: Children, Class, DefaultOpen, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PlanTrigger :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Popover :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.PopoverAnchor :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PopoverClose :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PopoverContent :: Align, AlignOffset, ArrowPadding, AvoidCollisions, Children, Class, CollisionPadding, HideWhenDetached, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, Side, SideOffset, Sticky, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.PopoverDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PopoverHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PopoverTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PopoverTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Progress :: Class, GetValueLabel, IndicatorClass, Max, Min, Ref, Rest, Style, Value :: EVT 
+TYPE AwAUI.Shadcn.PromptInput :: Children, Class, OnSubmit, Rest :: EVT 
+TYPE AwAUI.Shadcn.PromptInputBody :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PromptInputFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.PromptInputSubmit :: Children, Class, Disabled, OnClick, Rest, Status, Streaming :: EVT 
+TYPE AwAUI.Shadcn.PromptInputTextarea :: Class, Disabled, Id, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, Ref, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.PromptInputTools :: Children, Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.PromptSubmitStatus: Ready, Submitted, Streaming, Error
+TYPE AwAUI.Shadcn.Questionnaire :: Answered, Children, Class, DefaultStep, Questions, Rest, Step, StepChanged, Submitted :: EVT 
+TYPE AwAUI.Shadcn.QuestionnaireAnswer :: QuestionId, Value, Values :: EVT 
+TYPE AwAUI.Shadcn.QuestionnaireOption :: Description, Disabled, Label, Value :: EVT 
+TYPE AwAUI.Shadcn.QuestionnaireQuestion :: Description, Id, Kind, Options, Placeholder, Prompt, Skippable :: EVT 
+ENUM AwAUI.Shadcn.QuestionnaireQuestionKind: SingleChoice, MultipleChoice, Freeform
+TYPE AwAUI.Shadcn.Queue :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.QueueItem :: Children, Class, Completed, Rest :: EVT 
+TYPE AwAUI.Shadcn.QueueSectionLabel :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.RadioGroup :: Children, Class, DefaultValue, Dir, Disabled, Id, Invalid, Loop, Name, OnValueChange, Orientation, Ref, Required, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.RadioGroupItem :: Class, Disabled, Id, OnClick, Ref, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.Reasoning :: Children, Class, DefaultOpen, IsStreaming, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.ReasoningContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ReasoningTrigger :: Children, Class, DurationSeconds, IsStreaming, Rest, Title :: EVT 
+TYPE AwAUI.Shadcn.ResizableHandle :: Children, Class, Disabled, KeyboardResizeBy, OnDragging, Ref, Rest, WithHandle :: EVT 
+TYPE AwAUI.Shadcn.ResizablePanel :: Children, Class, CollapsedSize, Collapsible, DefaultCollapsed, DefaultSize, MaxSize, MinSize, OnCollapse, OnExpand, OnResize, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.ResizablePanelGroup :: Children, Class, Dir, OnLayoutChange, Orientation, Ref, Rest, Sizes, SizesChanged :: EVT 
+TYPE AwAUI.Shadcn.ScrollArea :: Children, Class, Dir, OnScroll, Orientation, Ref, Rest, ScrollController, ScrollHideDelay, Type, ViewportClass, ViewportRef :: EVT 
+TYPE AwAUI.Shadcn.ScrollAreaCorner :: Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.ScrollAreaOrientation: Vertical, Horizontal, Both
+ENUM AwAUI.Shadcn.ScrollAreaType: Auto, Always, Scroll, Hover
+TYPE AwAUI.Shadcn.ScrollBar :: Class, ForceMount, Orientation, Rest :: EVT 
+TYPE AwAUI.Shadcn.Select :: Children, DefaultOpen, DefaultValue, Disabled, FormControlId, FormDescribedBy, FormInvalid, FormOnBlur, OnOpenChange, OnValueChange, Open, OpenChanged, Required, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.SelectContent :: Align, AlignOffset, AvoidCollisions, Children, Class, CollisionPadding, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, ScrollDownButton, ScrollUpButton, ShowScrollButtons, Side, SideOffset :: EVT 
+TYPE AwAUI.Shadcn.SelectGroup :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SelectItem :: Children, Class, Disabled, Rest, TextValue, Value :: EVT 
+TYPE AwAUI.Shadcn.SelectLabel :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SelectScrollDownButton :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SelectScrollUpButton :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SelectSeparator :: Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.SelectSize: Default, Sm
+TYPE AwAUI.Shadcn.SelectTrigger :: Children, Class, Disabled, Id, Invalid, Ref, Rest, Size :: EVT 
+TYPE AwAUI.Shadcn.SelectValue :: Children, Class, Placeholder, Rest :: EVT 
+TYPE AwAUI.Shadcn.Separator :: Class, Decorative, Orientation, Rest :: EVT 
+ENUM AwAUI.Shadcn.SeparatorOrientation: Horizontal, Vertical
+ENUM AwAUI.Shadcn.ShadcnAccentColor: Default, Red, Rose, Orange, Green, Blue, Yellow, Violet
+TYPE AwAUI.Shadcn.ShadcnAppBuilderExtensions ::  :: EVT 
+ENUM AwAUI.Shadcn.ShadcnBaseColor: Neutral, Zinc, Slate, Stone, Gray
+ENUM AwAUI.Shadcn.ShadcnRadius: None, Sm, Md, Default, Lg, Xl
+TYPE AwAUI.Shadcn.ShadcnTheme ::  :: EVT 
+TYPE AwAUI.Shadcn.Sheet :: Children, DefaultOpen, Modal, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.SheetClose :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetContent :: Children, Class, CloseLabel, CloseOnEscape, CloseOnOutsideClick, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Rest, ShowCloseButton, Side, Size :: EVT 
+TYPE AwAUI.Shadcn.SheetDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetOverlay :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetPortal :: Children, ZOrder :: EVT 
+ENUM AwAUI.Shadcn.SheetSize: Default, Sm, Lg, Xl, Full
+TYPE AwAUI.Shadcn.SheetTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SheetTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Shimmer :: Active, Children, Class, Rest, Text :: EVT 
+TYPE AwAUI.Shadcn.Sidebar :: Children, Class, Collapsible, Id, Ref, Rest, Side, Variant :: EVT 
+ENUM AwAUI.Shadcn.SidebarCollapsible: Offcanvas, Icon, None
+TYPE AwAUI.Shadcn.SidebarContent :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarFooter :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarGroup :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarGroupAction :: AsChild, Children, Class, Disabled, OnClick, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarGroupContent :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarGroupLabel :: AsChild, Children, Class, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarHeader :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarInput :: Class, Disabled, Id, InputType, OnChange, OnInput, Placeholder, ReadOnly, Ref, Rest, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.SidebarInset :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenu :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuAction :: AsChild, Children, Class, Disabled, OnClick, Ref, Rest, ShowOnHover :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuBadge :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuButton :: AsChild, Children, Class, Disabled, Id, IsActive, OnClick, Open, Ref, Rest, Size, Tooltip, TooltipText, Variant :: EVT 
+ENUM AwAUI.Shadcn.SidebarMenuButtonSize: Default, Sm, Lg
+ENUM AwAUI.Shadcn.SidebarMenuButtonVariant: Default, Outline
+TYPE AwAUI.Shadcn.SidebarMenuItem :: Children, Class, Id, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuSkeleton :: Children, Class, Rest, ShowIcon, Width :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuSub :: Children, Class, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarMenuSubButton :: AsChild, Children, Class, Disabled, Href, IsActive, OnClick, Ref, Rest, Size, Small :: EVT 
+ENUM AwAUI.Shadcn.SidebarMenuSubButtonSize: Sm, Md
+TYPE AwAUI.Shadcn.SidebarMenuSubItem :: Children, Class, Ref, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarProvider :: AutoDetectMobile, Children, Class, DefaultOpen, DefaultOpenMobile, EnableKeyboardShortcut, IconWidth, IsMobile, MobileBreakpoint, MobileWidth, OnOpenChange, OnOpenMobileChange, Open, OpenChanged, OpenMobile, OpenMobileChanged, Persist, Rest, Style, Width :: EVT 
+TYPE AwAUI.Shadcn.SidebarProvider+Context :: IconWidth, IsMobile, MobileWidth, Open, OpenMobile, SetOpen, SetOpenMobile, State, Toggle, Width :: EVT 
+TYPE AwAUI.Shadcn.SidebarRail :: Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SidebarSeparator :: Class, Rest :: EVT 
+ENUM AwAUI.Shadcn.SidebarSide: Left, Right
+TYPE AwAUI.Shadcn.SidebarTrigger :: Children, Class, Disabled, Label, OnClick, Ref, Rest, Size, Variant :: EVT 
+ENUM AwAUI.Shadcn.SidebarVariant: Sidebar, Floating, Inset
+TYPE AwAUI.Shadcn.Skeleton :: Children, Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.Slider :: Class, DefaultValue, DefaultValues, Dir, Disabled, FormatValueText, Id, Inverted, Max, Min, MinStepsBetweenThumbs, Name, OnValueChange, OnValueCommit, OnValuesChange, OnValuesChanged, OnValuesCommit, Orientation, ReadOnly, Ref, Rest, ShowTooltip, Step, Value, ValueChanged, ValueText, Values, ValuesChanged :: EVT 
+TYPE AwAUI.Shadcn.Source :: Class, Href, OnClick, Rest, Title :: EVT 
+TYPE AwAUI.Shadcn.Sources :: Children, Class, DefaultOpen, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.SourcesContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.SourcesTrigger :: Children, Class, Count, Rest :: EVT 
+TYPE AwAUI.Shadcn.Spinner :: Class, Ref, Rest, Style :: EVT 
+TYPE AwAUI.Shadcn.StackTrace :: Class, DefaultOpen, ErrorType, Frames, Message, OnCopy, Open, OpenChanged, Rest, ShowCopy :: EVT 
+TYPE AwAUI.Shadcn.StartsWithFilterFn ::  :: EVT 
+TYPE AwAUI.Shadcn.Subagent :: Children, Class, Name, Rest, Role, State :: EVT 
+ENUM AwAUI.Shadcn.SubagentState: Pending, Running, Completed, Failed
+TYPE AwAUI.Shadcn.Suggestion :: Children, Class, Disabled, OnClick, OnSelect, Rest, Text :: EVT 
+TYPE AwAUI.Shadcn.Suggestions :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Switch :: Checked, CheckedChanged, Class, DefaultChecked, Disabled, Id, Invalid, Name, OnCheckedChange, OnClick, Ref, Required, Rest, Size, Value :: EVT 
+ENUM AwAUI.Shadcn.SwitchSize: Default, Sm
+TYPE AwAUI.Shadcn.Table :: Children, Class, Columns, Rest :: EVT 
+TYPE AwAUI.Shadcn.TableBody :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TableCaption :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TableCell :: Children, Class, ColSpan, Rest, RowSpan :: EVT 
+TYPE AwAUI.Shadcn.TableFooter :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TableHead :: Children, Class, ColSpan, Rest, RowSpan :: EVT 
+TYPE AwAUI.Shadcn.TableHeader :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TableRow :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Tabs :: ActivationMode, Children, Class, DefaultValue, Dir, Id, IsValueControlled, OnValueChange, Orientation, Ref, Rest, Value, ValueChanged :: EVT 
+ENUM AwAUI.Shadcn.TabsActivationMode: Automatic, Manual
+TYPE AwAUI.Shadcn.TabsContent :: Children, Class, ForceMount, Ref, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.TabsList :: Children, Class, Loop, Ref, Rest, Variant :: EVT 
+ENUM AwAUI.Shadcn.TabsListVariant: Default, Line
+TYPE AwAUI.Shadcn.TabsTrigger :: Children, Class, Disabled, OnClick, Ref, Rest, Value :: EVT 
+TYPE AwAUI.Shadcn.Terminal :: Children, Class, CopyText, ExitCode, OnCopy, Output, Rest, ShowCopy, Streaming, Title :: EVT 
+TYPE AwAUI.Shadcn.TestCase :: Class, Duration, Name, Rest, Status :: EVT 
+ENUM AwAUI.Shadcn.TestCaseStatus: Passed, Failed, Skipped, Running
+TYPE AwAUI.Shadcn.TestResults :: Children, Class, Duration, Failed, Passed, Rest, Skipped :: EVT 
+TYPE AwAUI.Shadcn.Textarea :: AutoFocus, Class, DefaultValue, Disabled, Id, Invalid, MaxLength, Name, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, Ref, Required, Resize, Rest, Rows, Value, ValueChanged :: EVT 
+TYPE AwAUI.Shadcn.ToastEntry :: Id, Options :: EVT 
+TYPE AwAUI.Shadcn.ToastOptions :: ActionLabel, CancelLabel, CloseButton, Content, Description, Dismissible, Duration, Icon, Id, OnAction, OnAutoClose, OnCancel, OnDismiss, Title, Variant :: EVT 
+TYPE AwAUI.Shadcn.ToastStore :: Count, Toasts :: EVT 
+ENUM AwAUI.Shadcn.ToastVariant: Default, Success, Info, Warning, Error, Loading
+TYPE AwAUI.Shadcn.Toaster :: Class, CloseButton, Duration, Expand, Hotkey, HotkeyEnabled, Id, Position, Ref, Rest, RichColors, Store, VisibleToasts :: EVT 
+ENUM AwAUI.Shadcn.ToasterPosition: TopLeft, TopCenter, TopRight, BottomLeft, BottomCenter, BottomRight
+TYPE AwAUI.Shadcn.Toggle :: Children, Class, DefaultPressed, Disabled, Id, OnClick, OnPressedChange, Pressed, PressedChanged, Ref, Rest, Size, Style, Variant :: EVT 
+TYPE AwAUI.Shadcn.ToggleGroup :: AllowEmpty, Children, Class, DefaultValue, DefaultValues, Dir, Disabled, Id, Loop, Multiple, OnValueChange, OnValuesChange, Orientation, Ref, Rest, Size, Spacing, Value, ValueChanged, Values, ValuesChanged, Variant :: EVT 
+TYPE AwAUI.Shadcn.ToggleGroupItem :: Children, Class, Disabled, Id, Ref, Rest, Size, Value, Variant :: EVT 
+ENUM AwAUI.Shadcn.ToggleSize: Default, Sm, Lg
+ENUM AwAUI.Shadcn.ToggleVariant: Default, Outline
+TYPE AwAUI.Shadcn.Tool :: Children, Class, DefaultOpen, Open, OpenChanged, Rest :: EVT 
+TYPE AwAUI.Shadcn.ToolContent :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.ToolHeader :: Class, Name, Rest, State :: EVT 
+TYPE AwAUI.Shadcn.ToolInput :: Class, Label, Payload, Rest :: EVT 
+TYPE AwAUI.Shadcn.ToolOutput :: Class, ErrorText, Label, Output, Rest :: EVT 
+ENUM AwAUI.Shadcn.ToolState: InputStreaming, InputAvailable, OutputAvailable, OutputError
+TYPE AwAUI.Shadcn.Tooltip :: Children, CloseDelayDuration, DefaultOpen, DelayDuration, DisableHoverableContent, OnOpenChange, Open, OpenChanged :: EVT 
+TYPE AwAUI.Shadcn.TooltipContent :: Align, AlignOffset, ArrowPadding, AvoidCollisions, Children, Class, CollisionPadding, HideWhenDetached, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnPointerDownOutside, Rest, ShowArrow, Side, SideOffset, Sticky, ZOrder :: EVT 
+TYPE AwAUI.Shadcn.TooltipProvider :: Children, CloseDelayDuration, DelayDuration, DisableHoverableContent, SkipDelayDuration :: EVT 
+TYPE AwAUI.Shadcn.TooltipTrigger :: AsChild, Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.Trace :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceCollapsible :: Children, Class, DefaultOpen, Disabled, OnOpenChange, Open, OpenChanged, Rest, Status, Value :: EVT 
+TYPE AwAUI.Shadcn.TraceCollapsibleContent :: Children, Class, KeepMounted, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceCollapsibleTrigger :: Children, Class, Disabled, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceContent :: ForceMount :: EVT 
+TYPE AwAUI.Shadcn.TraceDescription :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceDuration :: Duration :: EVT 
+TYPE AwAUI.Shadcn.TraceIcon :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceItem ::  :: EVT 
+TYPE AwAUI.Shadcn.TraceLabel ::  :: EVT 
+TYPE AwAUI.Shadcn.TraceLine :: Children, Class, Rest, Status :: EVT 
+TYPE AwAUI.Shadcn.TraceStatus :: Children, Class, Rest, Status :: EVT 
+ENUM AwAUI.Shadcn.TraceStatusKind: Pending, Running, Complete, Error
+TYPE AwAUI.Shadcn.TraceTitle :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TraceTrigger ::  :: EVT 
+TYPE AwAUI.Shadcn.Typography :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyBlockquote :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyH1 :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyH2 :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyH3 :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyH4 :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyInlineCode :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyLarge :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyLead :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyList :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyListItem :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyMuted :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyOl :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographyP :: Children, Class, Rest :: EVT 
+TYPE AwAUI.Shadcn.TypographySmall :: Children, Class, Rest :: EVT 
+##### ASSEMBLY AwAUI.Controls
+TYPE AwAUI.Controls.AutoCompleteBox :: DefaultDropDownOpen, DefaultSelectedIndex, DefaultText, Error, IsBusy, IsDropDownOpen, IsDropDownOpenChanged, IsEnabled, IsItemEnabled, IsReadOnly, ItemFilter, ItemText, ItemsSourceError, ItemsSourceProvider, ItemsSourceProviderDebounce, MaxDropDownHeight, MinimumPrefixLength, SelectedIndex, SelectedIndexChanged, SelectedItem, ShowButton, Text, TextChanged, Watermark :: EVT 
+TYPE AwAUI.Controls.Border ::  :: EVT 
+TYPE AwAUI.Controls.Button :: Children, Command, CommandParameter, IsAccent, IsEnabled, OnClick :: EVT 
+TYPE AwAUI.Controls.Calendar :: Culture, DefaultDisplayDate, DefaultRangeEnd, DefaultRangeStart, DefaultSelectedDate, DefaultSelectedDates, DisplayDate, DisplayDateChanged, DisplayDateEnd, DisplayDateStart, FirstDayOfWeek, IsEnabled, IsRangeControlled, IsSelectedDateControlled, IsSelectedDatesControlled, IsTodayHighlighted, MaxYear, MinYear, RangeChanged, RangeEnd, RangeStart, SelectedDate, SelectedDateChanged, SelectedDates, SelectedDatesChanged, SelectionMode :: EVT 
+TYPE AwAUI.Controls.CalendarDatePicker :: Culture, CustomDateFormatString, DateFormat, DefaultIsDropDownOpen, DefaultSelectedDate, DefaultText, DisplayDateEnd, DisplayDateStart, DropDownOpenChanged, FirstDayOfWeek, Format, IsDropDownOpen, IsEnabled, IsReadOnly, IsSelectedDateControlled, IsTodayHighlighted, MaxYear, MinYear, SelectedDate, SelectedDateChanged, Text, TextChanged, Watermark :: EVT 
+ENUM AwAUI.Controls.CalendarDatePickerFormat: Short, Long, Custom
+TYPE AwAUI.Controls.CalendarRange :: End, IsComplete, Start :: EVT 
+ENUM AwAUI.Controls.CalendarSelectionMode: Single, Multiple, Range
+TYPE AwAUI.Controls.Canvas :: Children :: EVT 
+TYPE AwAUI.Controls.Carousel :: CarouselAriaLabel, Children, DefaultSelectedIndex, IndicatorsAriaLabel, IsEnabled, IsLooping, NextLabel, PreviousLabel, SelectedIndex, SelectedIndexChanged, ShowIndicators, ShowNavigation :: EVT 
+TYPE AwAUI.Controls.CheckBox :: AsyncValidators, Children, DefaultIsChecked, Disabled, Invalid, IsChecked, IsCheckedChanged, IsEnabled, IsThreeState, Name, ReadOnly, Required, RequiredMessage, ValidationMessage, Validators :: EVT 
+TYPE AwAUI.Controls.ClockIdentifiers ::  :: EVT 
+TYPE AwAUI.Controls.ColorMath ::  :: EVT 
+TYPE AwAUI.Controls.ColorPicker :: Color, ColorChanged, DefaultColor, DefaultIsOpen, IsAlphaEnabled, IsEnabled, IsHexInputVisible, IsOpen, IsOpenChanged, PaletteColors, Placement, SideOffset :: EVT 
+TYPE AwAUI.Controls.ColorView :: Color, ColorChanged, DefaultColor, IsAlphaEnabled, IsEnabled, IsHexInputVisible, PaletteColors :: EVT 
+TYPE AwAUI.Controls.ComboBox :: AsyncValidators, CurrentSelectedIndex, DefaultDropDownOpen, DefaultSelectedIndex, Disabled, DropDownOpenChanged, Invalid, IsDropDownOpen, IsEnabled, IsItemEnabled, IsOpen, ItemText, Name, Placeholder, ReadOnly, Required, RequiredMessage, SelectedIndex, SelectedIndexChanged, SelectedItem, ValidationMessage, Validators :: EVT 
+TYPE AwAUI.Controls.ContentControl :: Children, Content, ContentTemplate :: EVT 
+TYPE AwAUI.Controls.ContextMenu :: Children, DefaultIsOpen, IsOpen, IsOpenChanged, Items, LongPressDelay, LongPressTolerance, ZOrder :: EVT 
+TYPE AwAUI.Controls.Control :: AriaLabel, Attributes, Class, Id, Ref, Style :: EVT 
+TYPE AwAUI.Controls.DatePicker :: Culture, DayVisible, DefaultSelectedDate, IsEnabled, IsSelectedDateControlled, MaxYear, MinYear, MonthVisible, SelectedDate, SelectedDateChanged, YearVisible :: EVT 
+TYPE AwAUI.Controls.Decorator :: Child, Children :: EVT 
+TYPE AwAUI.Controls.DialogHost :: CloseButtonText, DefaultIsOpen, Description, IsLightDismissEnabled, IsOpen, IsOpenChanged, ShowCloseButton, Title, Trigger, TriggerAriaLabel :: EVT 
+ENUM AwAUI.Controls.Dock: Left, Top, Right, Bottom
+TYPE AwAUI.Controls.DockPanel :: Children, LastChildFill :: EVT 
+TYPE AwAUI.Controls.DropDownButton :: DefaultIsOpen, IsEnabled, IsOpen, IsOpenChanged, Items, MenuAriaLabel, Placement, SideOffset :: EVT 
+TYPE AwAUI.Controls.Expander :: DefaultIsExpanded, Header, HeaderAriaLabel, HeaderTemplate, IsEnabled, IsExpanded, IsExpandedChanged :: EVT 
+TYPE AwAUI.Controls.Flyout :: CloseButtonText, ContentAriaLabel, DefaultIsOpen, IsEnabled, IsOpen, IsOpenChanged, Placement, ShowCloseButton, SideOffset, Trigger, TriggerAriaLabel :: EVT 
+TYPE AwAUI.Controls.Form :: Children, Context, EffectiveContext, OnInvalid, OnSubmit, OnValid :: EVT 
+TYPE AwAUI.Controls.Grid :: Children, ColumnDefinitions, ColumnSpacing, RowDefinitions, RowSpacing :: EVT 
+TYPE AwAUI.Controls.GridSplitter :: Children, DefaultSplitPosition, IsEnabled, MinSize, Orientation, SplitPosition, SplitPositionChanged, SplitterAriaLabel, SplitterSize :: EVT 
+TYPE AwAUI.Controls.HeaderedContentControl :: Header, HeaderTemplate :: EVT 
+TYPE AwAUI.Controls.HyperlinkButton :: Children, Command, CommandParameter, IsEnabled, NavigateUri, OnClick, OnNavigate :: EVT 
+TYPE AwAUI.Controls.InfoBar :: ActionButton, CloseButtonAriaLabel, CloseButtonClick, DefaultIsOpen, IsClosable, IsIconVisible, IsOpen, IsOpenChanged, Message, Severity, Title :: EVT 
+ENUM AwAUI.Controls.InfoBarSeverity: Informational, Success, Warning, Error
+TYPE AwAUI.Controls.ItemsControl :: Children, EstimatedItemHeight, EstimatedItemWidth, IsVirtualized, ItemHeight, ItemTemplate, ItemWidth, ItemsPanel, ItemsSource, Orientation, Overscan :: EVT 
+TYPE AwAUI.Controls.ItemsRepeater :: ColumnGap, EstimateItemSize, EstimatedItemHeight, EstimatedItemWidth, ItemHeight, ItemKey, ItemTemplate, ItemWidth, ItemsSource, Lanes, Orientation, Overscan, Plain, RowGap, ScrollController, Virtualizer :: EVT 
+TYPE AwAUI.Controls.Label :: Children, Target :: EVT 
+TYPE AwAUI.Controls.ListBox :: CurrentSelectedIndex, DefaultSelectedIndex, IsEnabled, SelectedIndex, SelectedIndexChanged, SelectedIndexes, SelectedItem, SelectedItems, SelectionChanged, SelectionMode :: EVT 
+TYPE AwAUI.Controls.MaskedTextBox :: AsyncValidators, CaretIndex, Culture, DefaultText, Disabled, Invalid, IsEnabled, IsReadOnly, Mask, MaskCompleted, MaskFull, Name, PromptChar, ReadOnly, Required, RequiredMessage, SelectionEnd, SelectionLength, SelectionStart, Text, TextChanged, ValidationMessage, Validators, Watermark :: EVT 
+TYPE AwAUI.Controls.Menu :: Children :: EVT 
+TYPE AwAUI.Controls.MenuFlyout :: DefaultIsOpen, IsEnabled, IsOpen, IsOpenChanged, MenuAriaLabel, Placement, SideOffset, Trigger, TriggerAriaLabel, TriggerClass :: EVT 
+TYPE AwAUI.Controls.MenuFlyoutItem :: Command, CommandParameter, IsEnabled, OnClick, TextValue :: EVT 
+TYPE AwAUI.Controls.MenuItem :: Children, Command, CommandParameter, DefaultIsSubMenuOpen, Header, HeaderTemplate, InputGesture, IsChecked, IsCheckedChanged, IsEnabled, IsRadio, IsSubMenuOpen, IsSubMenuOpenChanged, OnClick, TextValue :: EVT 
+TYPE AwAUI.Controls.NumericUpDown :: AsyncValidators, ClipValueToMinMax, Culture, DecreaseButtonAriaLabel, DefaultValue, Disabled, FormatString, IncreaseButtonAriaLabel, Increment, Invalid, IsEnabled, IsReadOnly, Maximum, Minimum, Name, ReadOnly, Required, RequiredMessage, ShowButtonSpinner, ValidationMessage, Validators, Value, ValueChanged, Watermark :: EVT 
+TYPE AwAUI.Controls.Popup :: Align, AlignOffset, Anchor, AnchorRect, AutoFocus, AvoidCollisions, CollisionPadding, DismissOnEscape, DismissOnFocusOutside, DismissOnPointerDownOutside, IsOpen, IsOpenChanged, Side, SideOffset, VirtualAnchor, ZOrder :: EVT 
+TYPE AwAUI.Controls.Primitives.ArrowData :: AlignmentOffset, CenterOffset, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.ArrowMiddleware :: ArrowSize, Padding :: EVT 
+TYPE AwAUI.Controls.Primitives.AsyncFormValidator ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.AutoPlacementData :: Index, Overflows :: EVT 
+TYPE AwAUI.Controls.Primitives.AutoPlacementMiddleware :: Alignment, AllowedPlacements, AutoAlignment, CrossAxis, Overflow :: EVT 
+TYPE AwAUI.Controls.Primitives.BottomSheetDragBehavior :: IsDragging, Offset :: EVT 
+TYPE AwAUI.Controls.Primitives.CalendarMath ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.CalendarMonthLayout :: Days, FirstDayOfWeek, GridStart, MonthStart, WeekCount :: EVT 
+ENUM AwAUI.Controls.Primitives.ClockFormat: TwelveHour, TwentyFourHour
+TYPE AwAUI.Controls.Primitives.CollectionItem`1 :: Disabled, Key, Tag, TextValue :: EVT 
+TYPE AwAUI.Controls.Primitives.ControllableStateExtensions ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.ControllableState`1 :: IsControlled, ModeSwitched, Value :: EVT 
+TYPE AwAUI.Controls.Primitives.DateText ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.DetectOverflowOptions :: AltBoundary, Boundary, ElementContext, Padding, RootBoundary :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Close :: AsChild, Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Content :: Attributes, Children, Class, ForceMount, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Context :: Modal, Open, Shared :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Description :: Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Overlay :: Attributes, Children, Class, ForceMount, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Portal :: Children, ForceMount, ZOrder :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Root :: Children, DefaultOpen, Modal, OnOpenChange, Open, Shared :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Title :: Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Dialog+Trigger :: AsChild, Attributes, Children, Class, Style :: EVT 
+ENUM AwAUI.Controls.Primitives.DismissReason: EscapeKey, PointerDownOutside, FocusOutside
+TYPE AwAUI.Controls.Primitives.DismissableLayer :: Active, Children, DisableOutsidePointerEvents, Layer, OnDismiss, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnPointerDownOutside :: EVT 
+TYPE AwAUI.Controls.Primitives.DismissableLayerBranch :: Children :: EVT 
+TYPE AwAUI.Controls.Primitives.DismissableLayerEvent`1 :: DefaultPrevented, OriginalEvent, Reason, Target :: EVT 
+TYPE AwAUI.Controls.Primitives.DismissableLayerStack`1 :: IsOutsidePointerEventsDisabled, Layers, TopLayer :: EVT 
+TYPE AwAUI.Controls.Primitives.DismissableLayer`1 :: Contains, DisableOutsidePointerEvents, Name, OnDismiss, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnPointerDownOutside, Parent :: EVT 
+TYPE AwAUI.Controls.Primitives.ElementRects :: Floating, Reference :: EVT 
+TYPE AwAUI.Controls.Primitives.EventComposition ::  :: EVT 
+ENUM AwAUI.Controls.Primitives.FallbackAxisSideDirection: None, Start, End
+ENUM AwAUI.Controls.Primitives.FlipCrossAxis: None, Check, Alignment
+TYPE AwAUI.Controls.Primitives.FlipData :: Index, Overflows :: EVT 
+ENUM AwAUI.Controls.Primitives.FlipFallbackStrategy: BestFit, InitialPlacement
+TYPE AwAUI.Controls.Primitives.FlipMiddleware :: CrossAxis, FallbackAxisSideDirection, FallbackPlacements, FallbackStrategy, FlipAlignment, MainAxis, Overflow :: EVT 
+TYPE AwAUI.Controls.Primitives.FocusCandidate`1 :: IsLink, IsVisible, Target :: EVT 
+ENUM AwAUI.Controls.Primitives.FocusIntent: None, First, Last, Previous, Next, PageBackward, PageForward
+TYPE AwAUI.Controls.Primitives.FocusScope :: Active, Children, Loop, Model, OnMountAutoFocus, OnUnmountAutoFocus, Trapped :: EVT 
+TYPE AwAUI.Controls.Primitives.FocusScopeAutoFocusEvent :: Container, DefaultPrevented :: EVT 
+TYPE AwAUI.Controls.Primitives.FocusScopeModel`1 :: Container, IsPaused, LastFocusedInside, Loop, PreviouslyFocused, Trapped :: EVT 
+TYPE AwAUI.Controls.Primitives.FocusScopeStack`1 :: Active, Scopes :: EVT 
+TYPE AwAUI.Controls.Primitives.FocusTabResult`1 :: HasTarget, PreventDefault, Target :: EVT 
+TYPE AwAUI.Controls.Primitives.FormContext :: ErrorCount, Fields, HasAsyncValidators, HasErrors, IsSubmitted, IsValidating, Revision, SubmitFailed, SubmitSucceeded, Submitted :: EVT 
+TYPE AwAUI.Controls.Primitives.FormControlBehavior :: Context, Field, ValidationMessageId :: EVT 
+TYPE AwAUI.Controls.Primitives.FormFieldError :: Field, Message, Name :: EVT 
+TYPE AwAUI.Controls.Primitives.FormFieldRegistration :: AsyncValidators, FocusTarget, GetValue, InitialValue, IsDisabled, IsReadOnly, Name, Owner, Required, RequiredMessage, SetValue, Validators :: EVT 
+TYPE AwAUI.Controls.Primitives.FormFieldState :: Error, HasError, IsDirty, IsReadOnly, IsSubmitted, IsValidating, Name, Required, ValidationMessage, ValidationTask, Value :: EVT 
+TYPE AwAUI.Controls.Primitives.FormValidator ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.FormValidators ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.HideData :: Escaped, EscapedOffsets, ReferenceHidden, ReferenceHiddenOffsets :: EVT 
+TYPE AwAUI.Controls.Primitives.HideMiddleware :: Boundary, Padding, Strategy :: EVT 
+ENUM AwAUI.Controls.Primitives.HideStrategy: ReferenceHidden, Escaped
+TYPE AwAUI.Controls.Primitives.IndexRange :: Begin, Count, End :: EVT 
+TYPE AwAUI.Controls.Primitives.ItemCollection`1 :: Count, EnabledItems, Item, Version :: EVT 
+TYPE AwAUI.Controls.Primitives.LimitShift :: CrossAxis, CrossAxisOffset, MainAxis, Offset :: EVT 
+TYPE AwAUI.Controls.Primitives.MaskedTextProvider :: Culture, IncludeLiterals, IncludePrompt, IsEmpty, Length, Mask, MaskCompleted, MaskFull, PromptChar, Text :: EVT 
+TYPE AwAUI.Controls.Primitives.OffsetData :: Placement, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.OffsetMiddleware :: AlignmentAxis, CrossAxis, MainAxis :: EVT 
+TYPE AwAUI.Controls.Primitives.OpenableShared :: ContentId, DescriptionId, IsOpen, TitleId, Trigger, TriggerElement :: EVT 
+ENUM AwAUI.Controls.Primitives.Orientation: Horizontal, Vertical
+TYPE AwAUI.Controls.Primitives.Placement :: Align, IsBase, IsVertical, Opposite, OppositeAlignment, Side :: EVT 
+TYPE AwAUI.Controls.Primitives.PlacementOverflow :: Overflows, Placement :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Anchor :: AsChild, Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Arrow :: Children, Class, Height, Style, Width :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Close :: AsChild, Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Content :: Align, AlignOffset, ArrowPadding, Attributes, AvoidCollisions, Children, Class, CollisionPadding, ForceMount, HideWhenDetached, OnCloseAutoFocus, OnEscapeKeyDown, OnFocusOutside, OnInteractOutside, OnOpenAutoFocus, OnPointerDownOutside, Side, SideOffset, Sticky, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Context :: Modal, Open, Shared :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Portal :: Children, ForceMount, ZOrder :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Root :: Children, DefaultOpen, Modal, OnOpenChange, Open, Shared :: EVT 
+TYPE AwAUI.Controls.Primitives.Popover+Trigger :: AsChild, Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.Popper :: Children, Scope :: EVT 
+ENUM AwAUI.Controls.Primitives.PopperAlign: Center, Start, End
+TYPE AwAUI.Controls.Primitives.PopperAnchor :: AsChild, Attributes, Children, Class, Style, VirtualRect :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperArrow :: Attributes, Children, Class, Height, Style, Width :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperComputation :: Data, Placement, Rects, ResetCount, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperContent :: Align, AlignOffset, ArrowPadding, Attributes, AvoidCollisions, Children, Class, CollisionBoundary, CollisionPadding, HideWhenDetached, Id, OnPlaced, Ref, Role, Side, SideOffset, Sticky, Style, TabIndex :: EVT 
+ENUM AwAUI.Controls.Primitives.PopperElementContext: Floating, Reference
+TYPE AwAUI.Controls.Primitives.PopperEngine ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperEnvironment :: FloatingClippingRect, ReferenceClippingRect, Rtl, Viewport :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperLayout ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperLayoutResult :: AnchorHeight, AnchorWidth, ArrowBaseSide, ArrowX, ArrowY, AvailableHeight, AvailableWidth, CannotCenterArrow, Computation, CssVariables, DataAlign, DataSide, PlacedAlign, PlacedSide, Placement, ReferenceHidden, TransformOrigin, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperMiddleware :: Name :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperMiddlewareData :: Arrow, AutoPlacement, Flip, Hide, Offset, Shift, Size, TransformOrigin :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperMiddlewareResult :: Reset, ResetPlacement, ResetRects, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperOptions :: Align, AlignOffset, ArrowPadding, ArrowSize, AvoidCollisions, CollisionBoundary, CollisionPadding, DevicePixelRatio, HideWhenDetached, Side, SideOffset, Sticky :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperScope :: AnchorElement, DefaultAnchor, LastLayout :: EVT 
+TYPE AwAUI.Controls.Primitives.PopperState :: Data, Environment, InitialPlacement, Placement, Rects, Rtl, X, Y :: EVT 
+ENUM AwAUI.Controls.Primitives.PopperSticky: Partial, Always
+TYPE AwAUI.Controls.Primitives.Presence :: Deadline, EndEventGrace, FallbackTimeout, IsPresent, State :: EVT StateChanged
+TYPE AwAUI.Controls.Primitives.PresenceGate :: Children, Fallback, ForceMount, Present, State :: EVT 
+ENUM AwAUI.Controls.Primitives.PresenceState: Unmounted, Mounted, UnmountSuspended
+TYPE AwAUI.Controls.Primitives.PresenceStyle :: AnimationDuration, AnimationName, DisplayNone, InfiniteAnimation, RunningTransitions, TransitionDuration :: EVT 
+TYPE AwAUI.Controls.Primitives.RecycledVirtualItem :: IsRebound, Item, SlotIndex, SlotKey :: EVT 
+TYPE AwAUI.Controls.Primitives.ResizableSplit :: BaseClass, DefaultPosition, First, IsEnabled, MinSize, Orientation, Position, PositionChanged, Second, SplitterAriaLabel, SplitterSize :: EVT 
+TYPE AwAUI.Controls.Primitives.RovingFocus ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.RovingFocusGroup :: AsChild, Attributes, Children, Class, Dir, Loop, Orientation, Style :: EVT 
+TYPE AwAUI.Controls.Primitives.RovingFocusGroupItem :: Active, AsChild, Attributes, Children, Class, Focusable, Style, Value :: EVT 
+TYPE AwAUI.Controls.Primitives.RovingFocusGroup`1 :: Items, Options :: EVT 
+TYPE AwAUI.Controls.Primitives.RovingFocusOptions :: Direction, Loop, Orientation, PageSize :: EVT 
+TYPE AwAUI.Controls.Primitives.ScrollLock :: Children, Enabled, IsLocked :: EVT 
+TYPE AwAUI.Controls.Primitives.SelectionGestures ::  :: EVT 
+ENUM AwAUI.Controls.Primitives.SelectionMode: Single, Multiple, Toggle, AlwaysSelected
+TYPE AwAUI.Controls.Primitives.SelectionModelIndexesChangedEventArgs :: Delta, StartIndex :: EVT 
+TYPE AwAUI.Controls.Primitives.SelectionModelSelectionChangedEventArgs`1 :: DeselectedIndexes, DeselectedItems, SelectedIndexes, SelectedItems :: EVT 
+TYPE AwAUI.Controls.Primitives.SelectionModel`1 :: AnchorIndex, Count, ItemCount, SelectedIndex, SelectedIndexes, SelectedItem, SelectedItems, SelectedRanges, SingleSelect, Source :: EVT IndexesChanged, LostSelection, PropertyChanged, SelectionChanged, SourceReset
+TYPE AwAUI.Controls.Primitives.SelectionModel`1+BatchUpdateOperation ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.ShiftData :: EnabledX, EnabledY, X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.ShiftLimiter ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.ShiftMiddleware :: CrossAxis, Limiter, MainAxis, Overflow :: EVT 
+ENUM AwAUI.Controls.Primitives.Side: Top, Right, Bottom, Left, InlineStart, InlineEnd
+TYPE AwAUI.Controls.Primitives.SideValues :: Bottom, Item, Left, Right, Top :: EVT 
+TYPE AwAUI.Controls.Primitives.SizeApplyArgs :: AvailableHeight, AvailableWidth, State :: EVT 
+TYPE AwAUI.Controls.Primitives.SizeData :: AvailableHeight, AvailableWidth :: EVT 
+TYPE AwAUI.Controls.Primitives.SizeMiddleware :: Apply, Overflow :: EVT 
+TYPE AwAUI.Controls.Primitives.SliderBehavior :: ActiveThumbIndex, CurrentRangeValues, CurrentValue, IsDragging :: EVT 
+TYPE AwAUI.Controls.Primitives.Slot :: Children, Props :: EVT 
+TYPE AwAUI.Controls.Primitives.SlottableComponent ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.SubmenuGraceArea :: Bleed, GraceDuration, PointerDirection, Polygon, Side :: EVT 
+TYPE AwAUI.Controls.Primitives.TimeMath ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.TransformOriginData :: X, Y :: EVT 
+TYPE AwAUI.Controls.Primitives.TransformOriginMiddleware :: ArrowHeight, ArrowWidth :: EVT 
+TYPE AwAUI.Controls.Primitives.TypeAhead :: ResetDelay, Search :: EVT 
+TYPE AwAUI.Controls.Primitives.VirtualItem :: End, Index, IsActiveSticky, IsSticky, Lane, Size, Start, StickyStart :: EVT 
+TYPE AwAUI.Controls.Primitives.VirtualRange :: EndIndex, IsEmpty, OverscanEndIndex, OverscanStartIndex, StartIndex :: EVT 
+TYPE AwAUI.Controls.Primitives.Virtualizer :: Count, IsFixedSize, MaxScrollOffset, Options, RowCount, ScrollOffset, TotalSize, Version, ViewportSize :: EVT 
+TYPE AwAUI.Controls.Primitives.VirtualizerOptions :: AdjustScrollOnMeasure, EstimateSize, EstimatedItemSize, Gap, Horizontal, ItemSize, Lanes, MaxRenderedItems, Overscan, PaddingEnd, PaddingStart, RecyclingMode, ScrollMargin, ScrollPaddingEnd, ScrollPaddingStart, StickyIndices :: EVT 
+ENUM AwAUI.Controls.Primitives.VirtualizerRecyclingMode: Default, ReuseElements
+TYPE AwAUI.Controls.Primitives.VirtualizerRecyclingPool :: ActiveSlotCount, FreeSlotCount, RecycleCount, TotalSlotCount :: EVT 
+TYPE AwAUI.Controls.Primitives.VirtualizerScrolling ::  :: EVT 
+TYPE AwAUI.Controls.Primitives.VisuallyHidden :: Attributes, Children, Class, Style :: EVT 
+TYPE AwAUI.Controls.ProgressBar :: DefaultValue, IsIndeterminate, Maximum, Minimum, ProgressTextFormat, ShowProgressText, Value, ValueChanged :: EVT 
+TYPE AwAUI.Controls.ProgressMath ::  :: EVT 
+TYPE AwAUI.Controls.ProgressRing :: DefaultValue, Diameter, IsIndeterminate, Maximum, Minimum, ProgressTextFormat, ShowProgressText, Thickness, Value, ValueChanged :: EVT 
+TYPE AwAUI.Controls.RadioButton :: AsyncValidators, Children, DefaultIsChecked, Disabled, GroupName, Invalid, IsChecked, IsCheckedChanged, IsEnabled, Name, ReadOnly, Required, RequiredMessage, ValidationMessage, Validators, Value :: EVT 
+TYPE AwAUI.Controls.RelativePanel :: Children :: EVT 
+TYPE AwAUI.Controls.RepeatButton :: Children, Command, CommandParameter, Delay, Interval, IsEnabled, OnClick :: EVT 
+TYPE AwAUI.Controls.ScrollViewer :: HorizontalScroll, ScrollController, VerticalScroll :: EVT 
+TYPE AwAUI.Controls.SelectableTextBlock :: Text :: EVT 
+TYPE AwAUI.Controls.Separator :: Orientation :: EVT 
+TYPE AwAUI.Controls.Slider :: AsyncValidators, DefaultValue, Disabled, FormatValueText, Invalid, IsEnabled, Maximum, Minimum, Name, ReadOnly, Required, RequiredMessage, SmallChange, ValidationMessage, Validators, Value, ValueChanged, ValueText :: EVT 
+TYPE AwAUI.Controls.SplitButton :: Children, Command, CommandParameter, DefaultIsOpen, DropDownAriaLabel, IsEnabled, IsOpen, IsOpenChanged, Items, MenuAriaLabel, OnClick, ZOrder :: EVT 
+TYPE AwAUI.Controls.SplitView :: CompactPane, CompactPaneLength, DefaultIsPaneOpen, DisplayMode, IsLightDismissEnabled, IsPaneOpen, IsPaneOpenChanged, OpenPaneLength, Pane, PaneAriaLabel, PanePlacement, Trigger, TriggerAriaLabel :: EVT 
+ENUM AwAUI.Controls.SplitViewDisplayMode: Inline, Overlay, CompactInline, CompactOverlay
+ENUM AwAUI.Controls.SplitViewPanePlacement: Left, Right
+TYPE AwAUI.Controls.StackPanel :: Children, Orientation, Spacing :: EVT 
+TYPE AwAUI.Controls.TabControl :: DefaultSelectedIndex, Items, Orientation, SelectedIndex, SelectedIndexChanged, TabListLabel :: EVT 
+TYPE AwAUI.Controls.TabItem :: Content, Header, IsEnabled, Key :: EVT 
+TYPE AwAUI.Controls.TabStrip :: DefaultSelectedIndex, Items, Orientation, SelectedIndex, SelectedIndexChanged :: EVT 
+TYPE AwAUI.Controls.TabStripItem :: ControlsId, Header, Id, IsEnabled, Key :: EVT 
+TYPE AwAUI.Controls.TemplatedControl :: Template :: EVT 
+TYPE AwAUI.Controls.TextBlock :: Children, Text :: EVT 
+TYPE AwAUI.Controls.TextBox :: AcceptsReturn, AsyncValidators, DefaultText, Disabled, InnerLeftContent, InnerRightContent, Invalid, IsEnabled, IsInvalid, IsPassword, IsReadOnly, Name, OnSubmit, ReadOnly, Required, RequiredMessage, Text, TextChanged, ValidationMessage, Validators, Watermark :: EVT 
+TYPE AwAUI.Controls.TimePicker :: ClockIdentifier, Culture, DefaultSelectedTime, IsEnabled, IsSelectedTimeControlled, MinuteIncrement, SecondIncrement, SelectedTime, SelectedTimeChanged, ShowSeconds :: EVT 
+TYPE AwAUI.Controls.ToggleButton :: Children, DefaultIsChecked, IsChecked, IsCheckedChanged, IsEnabled :: EVT 
+TYPE AwAUI.Controls.ToggleSplitButton :: Children, Command, CommandParameter, DefaultIsChecked, DefaultIsOpen, DropDownAriaLabel, IsChecked, IsCheckedChanged, IsEnabled, IsOpen, IsOpenChanged, Items, MenuAriaLabel, OnClick, ZOrder :: EVT 
+TYPE AwAUI.Controls.ToggleSwitch :: Children, DefaultIsChecked, IsChecked, IsCheckedChanged, IsEnabled :: EVT 
+TYPE AwAUI.Controls.ToolTip :: Align, AlignOffset, AvoidCollisions, Children, CloseDelay, CollisionPadding, Content, ShowDelay, Side, SideOffset, ZOrder :: EVT 
+TYPE AwAUI.Controls.TransitioningContentControl :: ContentKey, IsTransitionEnabled, TransitionDuration :: EVT 
+TYPE AwAUI.Controls.TreeView :: ChildLoadFailed, CurrentSelectedKey, DefaultExpandedKeys, DefaultSelectedKey, EstimatedItemHeight, ExpandedKeys, ExpandedKeysChanged, IsEnabled, IsSelectionControlled, IsVirtualized, ItemActivated, ItemHeight, ItemTemplate, Items, LoadChildren, Overscan, SelectedItem, SelectedKey, SelectedKeyChanged :: EVT 
+TYPE AwAUI.Controls.TreeViewItem :: Children, HasChildren, Header, IsEnabled, Key :: EVT 
+TYPE AwAUI.Controls.UniformGrid :: Children, Columns, Spacing :: EVT 
+TYPE AwAUI.Controls.Viewbox :: Stretch :: EVT 
+ENUM AwAUI.Controls.ViewboxStretch: None, Uniform
+TYPE AwAUI.Controls.WrapPanel :: Children, Orientation, Spacing :: EVT 
+##### ASSEMBLY AwAUI.UI
+ENUM AwAUI.UI.Accessibility.AccessKeyModifiers: None, Alt, Ctrl, Shift, Meta
+ENUM AwAUI.UI.Accessibility.AccessibilityAction: None, Invoke, Focus, Toggle, SetValue, Increment, Decrement, ScrollIntoView, Expand, Collapse
+TYPE AwAUI.UI.Accessibility.AccessibilityEvent :: NodeId, Version :: EVT 
+TYPE AwAUI.UI.Accessibility.AccessibilityFeatures ::  :: EVT 
+ENUM AwAUI.UI.Accessibility.AccessibilityLiveRegion: Off, Polite, Assertive
+TYPE AwAUI.UI.Accessibility.AccessibilityNode :: AccessKey, AccessKeyModifiers, Actions, ActiveDescendant, Atomic, Bounds, Busy, Checked, Children, Controls, Current, DescribedBy, Description, Element, Expanded, HasPopup, HeadingLevel, Id, Invalid, IsModal, IsStaticText, KeyShortcuts, LabelledBy, Level, LiveRegion, Name, Orientation, Parent, PosInSet, Pressed, Relevant, Role, Selected, SetSize, State, Text, TextPattern, Value, ValueMax, ValueMin, ValueStep :: EVT 
+ENUM AwAUI.UI.Accessibility.AccessibilityState: None, Disabled, Checked, Mixed, Selected, Expanded, Pressed, Invalid, Busy, Hidden, Focused, Required, ReadOnly, MultiSelectable, LiveRegion
+TYPE AwAUI.UI.Accessibility.AccessibilityTextInfo :: CompositionSelectionEnd, CompositionSelectionStart, CompositionStart, CompositionText, IsComposing, SelectedText, SelectionAnchor, SelectionEnd, SelectionFocus, SelectionStart, Value :: EVT 
+TYPE AwAUI.UI.Accessibility.AccessibilityTextPatternInfo :: HasSelection, IsReadOnly, SelectedText, SelectionEnd, SelectionStart, Value :: EVT 
+TYPE AwAUI.UI.Accessibility.AccessibilityTree :: Bridge, BuildCount, IsBuilt, Nodes, RecentEventLimit, RecentEvents, Root, Version :: EVT EventRaised
+TYPE AwAUI.UI.Accessibility.AnnouncementAccessibilityEvent :: Politeness, Text :: EVT 
+TYPE AwAUI.UI.Accessibility.FocusChangedAccessibilityEvent :: PreviousNodeId :: EVT 
+TYPE AwAUI.UI.Accessibility.NameChangedAccessibilityEvent :: Name, PreviousName :: EVT 
+TYPE AwAUI.UI.Accessibility.StructureChangedAccessibilityEvent :: AddedNodeIds, RemovedNodeIds :: EVT 
+TYPE AwAUI.UI.Accessibility.ValueChangedAccessibilityEvent :: PreviousValue, Value :: EVT 
+TYPE AwAUI.UI.AnimationEvent :: AnimationName, ElapsedTime, PseudoElement :: EVT 
+TYPE AwAUI.UI.AppLaunchOptions ::  :: EVT 
+TYPE AwAUI.UI.AppStyleSheet :: SourceName, StyleSheet, Text, Version :: EVT 
+TYPE AwAUI.UI.AppStyleSheets ::  :: EVT 
+TYPE AwAUI.UI.AppTheme ::  :: EVT 
+TYPE AwAUI.UI.Application :: Lifetime, MainWindowOptions, Platform, Styles, WindowManager :: EVT 
+TYPE AwAUI.UI.ApplicationLifetime :: Args, PlatformBackend :: EVT Exit, Startup
+TYPE AwAUI.UI.ArenaEntry ::  :: EVT 
+TYPE AwAUI.UI.AsyncResource ::  :: EVT 
+TYPE AwAUI.UI.AsyncResourceSnapshot`1 :: Error, HasValue, IsBusy, IsError, IsPending, IsReady, IsRefreshing, Status, Value :: EVT 
+ENUM AwAUI.UI.AsyncResourceStatus: Pending, Ready, Error
+TYPE AwAUI.UI.AsyncResource`1 :: CurrentTask, Error, HasValue, IsBusy, IsDisposed, IsError, IsPending, IsReady, IsRefreshing, Snapshot, State, Status, Value :: EVT 
+TYPE AwAUI.UI.AttributeDictionary :: Count, Item, Item :: EVT 
+TYPE AwAUI.UI.AttributeMap :: Count, Item, Item :: EVT 
+TYPE AwAUI.UI.AwApp ::  :: EVT 
+TYPE AwAUI.UI.AwAuiPreviewAttribute :: Dark, Group, Height, HighContrast, Name, ReducedMotion, Scale, Width :: EVT 
+TYPE AwAUI.UI.AwAuiPreviewHostAttribute :: HostType :: EVT 
+TYPE AwAUI.UI.BackRequestedEventArgs :: Handled :: EVT 
+TYPE AwAUI.UI.Binding ::  :: EVT 
+TYPE AwAUI.UI.BouncingPhysics :: Overscroll :: EVT 
+TYPE AwAUI.UI.BouncingScrollSimulation ::  :: EVT 
+TYPE AwAUI.UI.Button :: Disabled :: EVT 
+TYPE AwAUI.UI.ButtonElement :: CanBeDisabled, IsFocusableByDefault :: EVT 
+TYPE AwAUI.UI.CaptureUnmatchedAttributesAttribute ::  :: EVT 
+TYPE AwAUI.UI.ClampedSimulation ::  :: EVT 
+TYPE AwAUI.UI.ClampingPhysics :: Overscroll :: EVT 
+TYPE AwAUI.UI.ClampingScrollSimulation :: Duration :: EVT 
+TYPE AwAUI.UI.ClassValue :: IsEmpty, Text :: EVT 
+TYPE AwAUI.UI.ClipboardEvent :: Text :: EVT 
+TYPE AwAUI.UI.Component :: IsMounted, ParentComponent, Root :: EVT 
+TYPE AwAUI.UI.ComponentDiagnosticEntry :: Name, TypeName, Value :: EVT 
+TYPE AwAUI.UI.ComponentSourceAttribute :: Path :: EVT 
+TYPE AwAUI.UI.ComponentSourceLocation :: Column, EffectiveEndColumn, EffectiveEndLine, EndColumn, EndLine, FilePath, Line :: EVT 
+TYPE AwAUI.UI.ComponentSourceMap ::  :: EVT 
+TYPE AwAUI.UI.ComponentStyleSheet :: ComponentType, IsGlobal, SourceName, Text :: EVT 
+TYPE AwAUI.UI.CompositionEvent :: Data :: EVT 
+TYPE AwAUI.UI.ComputedAttribute :: Name :: EVT 
+TYPE AwAUI.UI.Computed`1 :: Value :: EVT 
+TYPE AwAUI.UI.Context ::  :: EVT 
+TYPE AwAUI.UI.DefaultStyleSheet ::  :: EVT 
+TYPE AwAUI.UI.DesignMode ::  :: EVT 
+TYPE AwAUI.UI.DesktopApplicationLifetime :: ActiveWindow, IndependentPlatformFactory, IndependentRendererFactory, IndependentWindows, MainWindow, PlatformBackend, ShutdownMode, SupportsIndependentWindowThreads, Windows :: EVT ActiveWindowChanged, ShutdownRequested, WindowClosed, WindowOpened
+TYPE AwAUI.UI.DesktopPhysics :: Overscroll :: EVT 
+TYPE AwAUI.UI.DesktopWindowManager :: ActiveWindow, MainWindow, SupportsIndependentWindowThreads, SupportsMultipleWindows, Windows :: EVT 
+ENUM AwAUI.UI.DiagnosticSeverity: Info, Warning, Error
+TYPE AwAUI.UI.DirectBinding ::  :: EVT 
+TYPE AwAUI.UI.Div ::  :: EVT 
+ENUM AwAUI.UI.DocumentPosition: None, Disconnected, Preceding, Following, Contains, ContainedBy
+TYPE AwAUI.UI.DoubleTapEvent :: PointerType, Position :: EVT 
+TYPE AwAUI.UI.DoubleTapGestureRecognizer :: Interval, MaxDistance :: EVT 
+TYPE AwAUI.UI.DragEvent :: AllowedEffects, Data, Effect, Modifiers, Position :: EVT 
+TYPE AwAUI.UI.DrawingSurface :: AlwaysRepaint, Baseline, ClipToBounds, Draw, DrawTile, Height, LayoutVersion, Measure, OnContentBoxChanged, PaintVersion, TextInputClient, TileSize, Width :: EVT 
+TYPE AwAUI.UI.DrawingSurfaceElement :: LastContentBox, LastMeasuredSize, TextEngine :: EVT 
+TYPE AwAUI.UI.DrawingSurfaceMeasureContext :: AvailableHeight, AvailableWidth, Constraints, Scale, Style, TextEngine :: EVT 
+TYPE AwAUI.UI.DrawingSurfacePaintContext :: ContentBox, DrawingContext, Scale, Style, TextEngine :: EVT 
+ENUM AwAUI.UI.EdgeSwipeEdge: Left, Right, Top, Bottom
+TYPE AwAUI.UI.EdgeSwipeEvent :: Distance, Edge, PointerType, Position, Velocity :: EVT 
+TYPE AwAUI.UI.EdgeSwipeGestureRecognizer :: Edge, EdgeWidth :: EVT 
+TYPE AwAUI.UI.Element :: AriaLabel, Attributes, BoundingRect, CanBeDisabled, ChildCount, Children, ClassName, Classes, ComputedStyle, CustomTextInputClient, DescendantDirtyFlags, DirtyFlags, ElementChildren, FirstChild, ForcedStates, GestureRecognizers, HasVisualOverride, Id, IndexInParent, InlineStyle, IsAttached, IsDisabled, IsEmpty, IsFocusable, IsFocusableByDefault, IsFocused, IsInert, IsRendered, IsTabStop, IsTextNode, IsVisible, LastChild, NextElementSibling, NextSibling, Owner, Parent, Parts, PreviousElementSibling, PreviousSibling, Role, Root, Scope, ScrollController, States, TabIndex, Tag, TextContent, UniqueId, VisualOverride :: EVT 
+ENUM AwAUI.UI.ElementDirtyFlags: None, Style, Layout, Paint, Semantics, Overlay, Children, Composite, All
+TYPE AwAUI.UI.ElementNode :: AriaLabel, Attributes, BindClass, BindStyle, BindVisual, Children, Class, Id, OnAnimationCancel, OnAnimationEnd, OnAnimationIteration, OnAnimationStart, OnBlur, OnClick, OnClickCapture, OnCompositionEnd, OnCompositionStart, OnCompositionUpdate, OnCopy, OnCut, OnDoubleClick, OnDoubleTap, OnDragEnter, OnDragLeave, OnDragOver, OnDrop, OnEdgeSwipe, OnFocus, OnFocusIn, OnFocusOut, OnKeyDown, OnKeyDownCapture, OnKeyUp, OnKeyUpCapture, OnLongPress, OnPan, OnPaste, OnPinch, OnPointerCancel, OnPointerDown, OnPointerDownCapture, OnPointerEnter, OnPointerLeave, OnPointerMove, OnPointerMoveCapture, OnPointerUp, OnPointerUpCapture, OnRotate, OnScroll, OnSelectionChange, OnSmartMagnify, OnSwipe, OnTap, OnTransitionCancel, OnTransitionEnd, OnTransitionRun, OnTransitionStart, OnWheel, Ref, Role, ScrollController, Style, TabIndex, __Scope :: EVT 
+TYPE AwAUI.UI.ElementTreeObserver ::  :: EVT 
+TYPE AwAUI.UI.ErrorBoundary :: Children, Error, Fallback, OnError :: EVT 
+ENUM AwAUI.UI.ErrorPhase: Build, Mount, Unmount, Effect, EventHandler
+TYPE AwAUI.UI.Event :: Bubbles, CurrentTarget, DefaultPrevented, IsImmediatePropagationStopped, IsPropagationStopped, Phase, Target, Timestamp, Type :: EVT 
+TYPE AwAUI.UI.EventHandlers ::  :: EVT 
+ENUM AwAUI.UI.EventPhase: None, Capturing, AtTarget, Bubbling
+TYPE AwAUI.UI.ExitEventArgs :: ExitCode :: EVT 
+TYPE AwAUI.UI.FocusChangedEventArgs :: ElementRemoved, NewFocus, OldFocus, Origin :: EVT 
+TYPE AwAUI.UI.FocusEvent :: Origin, RelatedTarget :: EVT 
+TYPE AwAUI.UI.FocusManager :: FocusedElement, LastInteractionWasKeyboard :: EVT FocusChanged
+TYPE AwAUI.UI.FocusOptions :: FocusVisible, Origin, PreventScroll, SelectText :: EVT 
+ENUM AwAUI.UI.FocusOrigin: Programmatic, Keyboard, Pointer
+TYPE AwAUI.UI.Fragment :: Children :: EVT 
+TYPE AwAUI.UI.FramePipeline ::  :: EVT 
+TYPE AwAUI.UI.FrameTimings :: CommandCount, LayoutMs, LayoutRan, PaintMs, ParagraphsBuilt, RecordedElements, Repainted, ReusedElements, StyleMs, StyledElements :: EVT 
+TYPE AwAUI.UI.FrictionSimulation :: FinalPosition :: EVT 
+ENUM AwAUI.UI.GesturePhase: Started, Changed, Ended, Cancelled
+TYPE AwAUI.UI.GestureRecognizer :: State, Target :: EVT 
+TYPE AwAUI.UI.GestureSettings :: AxisLockRatio, DoubleTapDistance, DoubleTapInterval, LongPressDuration, MouseSlop, PinchScaleThreshold, RotateAngleThreshold, SwipeMinVelocity, TouchSlop :: EVT 
+ENUM AwAUI.UI.GestureSource: Touch, Trackpad
+ENUM AwAUI.UI.GestureState: Possible, Began, Changed, Ended, Cancelled, Failed
+TYPE AwAUI.UI.GpuViewport :: ContinuousRendering, Height, OnContextLost, OnInteropReady, OnRenderTick, OnResourcesInvalidated, OnViewportResize, Sampling, Surface, Width :: EVT 
+TYPE AwAUI.UI.GpuViewportElement :: ContinuousRendering, Interop, PixelSize, Sampling, Surface :: EVT 
+TYPE AwAUI.UI.GpuViewportFrameEventArgs :: PixelSize, Scale, Surface, Timestamp :: EVT 
+TYPE AwAUI.UI.GpuViewportReadyEventArgs :: Element, Interop, PixelSize, Surface :: EVT 
+TYPE AwAUI.UI.HitTester ::  :: EVT 
+TYPE AwAUI.UI.HostFrameStatistics :: BuildMs, Frame, Pipeline, RasterMs, Rendered, TotalMs :: EVT 
+TYPE AwAUI.UI.HostIntegration :: Configure, Name :: EVT 
+TYPE AwAUI.UI.HostIntegrationContext :: Host, Platform, Renderer, TextEngine :: EVT 
+TYPE AwAUI.UI.HostIntegrations ::  :: EVT 
+TYPE AwAUI.UI.HotReload.AwAuiHotReloadStylesAttribute ::  :: EVT 
+TYPE AwAUI.UI.HotReload.AwAuiMetadataUpdateHandler ::  :: EVT 
+TYPE AwAUI.UI.HotReload.CssFileWatcher ::  :: EVT StyleReloaded
+TYPE AwAUI.UI.HotReload.HotReloadBox`1 ::  :: EVT 
+TYPE AwAUI.UI.HotReload.HotReloadFeature ::  :: EVT 
+TYPE AwAUI.UI.HotReload.HotReloadManager ::  :: EVT 
+TYPE AwAUI.UI.HotReload.HotReloadRegistry ::  :: EVT 
+TYPE AwAUI.UI.HotReload.SvgDocumentCache ::  :: EVT 
+TYPE AwAUI.UI.Icon :: Class, Document, Label, Size :: EVT 
+TYPE AwAUI.UI.Image :: Alt, Height, Source, Width :: EVT 
+TYPE AwAUI.UI.ImageCache :: AsyncDecoding, BaseDirectory, Count, MaxEncodedBytes, MaxRetainedDecodedBytes, PendingLoads, ResourceResolver, RetainedCount, RetainedDecodedBytes, SvgOptions :: EVT Loaded
+TYPE AwAUI.UI.ImageContent :: Animation, Bitmap, NaturalSize, Vector :: EVT 
+TYPE AwAUI.UI.ImageElement :: AccessibleName, Alt, Content, CurrentFrame, LoadState, Source :: EVT 
+TYPE AwAUI.UI.ImageLoadContext :: BaseDirectory, MaxEncodedBytes, ResourceResolver, SvgOptions :: EVT 
+ENUM AwAUI.UI.ImageLoadState: Loading, Ready, Failed
+TYPE AwAUI.UI.ImageSource :: Key, PreferAsync :: EVT 
+TYPE AwAUI.UI.ImagingSvgImageResolver ::  :: EVT 
+TYPE AwAUI.UI.IndependentWindowHandle :: CloseOnApplicationShutdown, Closed, Dispatcher, IsClosed, ManagedThreadId, RunsOnIndependentThread :: EVT 
+TYPE AwAUI.UI.IndependentWindowOptions :: CloseOnApplicationShutdown, FallbackToMainThreadIfUnsupported, IsBackgroundThread, Renderer, ThreadName, Window :: EVT 
+ENUM AwAUI.UI.IndependentWindowRendererMode: Inherit, Software, Gpu
+TYPE AwAUI.UI.InfiniteData`2 :: PageParams, Pages :: EVT 
+TYPE AwAUI.UI.InfiniteQueryOptions`2 :: Enabled, GetPreviousPageParam, RefetchInterval, RefetchIntervalInBackground, RefetchOnWindowFocus, RetryCount, RetryDelay, StaleTime :: EVT 
+TYPE AwAUI.UI.InfiniteQuerySnapshot`2 :: Data, DataUpdatedAt, Error, HasData, HasNextPage, HasPreviousPage, IsError, IsFetching, IsFetchingNextPage, IsFetchingPreviousPage, IsPending, IsStale, IsSuccess, Status :: EVT 
+TYPE AwAUI.UI.InfiniteQuery`2 :: Data, Error, HasNextPage, HasPreviousPage, IsError, IsFetching, IsFetchingNextPage, IsFetchingPreviousPage, IsPending, IsStale, IsSuccess, Key, PageParams, Pages, Snapshot, Status :: EVT 
+TYPE AwAUI.UI.InjectAttribute ::  :: EVT 
+TYPE AwAUI.UI.InlineStyleSheet ::  :: EVT 
+TYPE AwAUI.UI.Input :: AutoCapitalize, AutoCorrect, CaretBlinkInterval, Disabled, EnterKeyHint, HighlightSpans, InputMode, InputType, IsSensitive, OnChange, OnInput, OnSubmit, Placeholder, ReadOnly, ShowSuggestions, Value :: EVT 
+TYPE AwAUI.UI.InputElement :: AutoCapitalize, AutoCorrect, CanBeDisabled, CaretBlinkInterval, CompositionSelectionEnd, CompositionSelectionStart, CompositionStart, CompositionText, EnterKeyHint, HighlightSpans, InputMode, InputType, IsComposing, IsFocusableByDefault, IsMultiline, IsPassword, IsSensitive, Placeholder, ReadOnly, SelectedText, SelectionAnchor, SelectionEnd, SelectionFocus, SelectionStart, ShowSuggestions, Value :: EVT 
+TYPE AwAUI.UI.InputEvent :: Value :: EVT 
+TYPE AwAUI.UI.InputHighlightSpan :: Background, End, Foreground, Start :: EVT 
+TYPE AwAUI.UI.InputManager :: ActiveElement, ActiveTextInputElement, Clipboard, HasActivePointers, HitTester, HoveredElement, TextInputMethod, TextInputTarget :: EVT PreviewKeyDown, PreviewPointerDown, PreviewPointerUp
+TYPE AwAUI.UI.KeyEvent :: HasPrimaryModifier, IsComposing, IsRepeat, Key, Location, Modifiers, PhysicalKey, Text :: EVT 
+TYPE AwAUI.UI.KeyGesture :: EffectiveModifiers, Key, Modifiers, UsesPrimaryModifier :: EVT 
+TYPE AwAUI.UI.Label :: For :: EVT 
+TYPE AwAUI.UI.LongPressEvent :: Phase, PointerType, Position :: EVT 
+TYPE AwAUI.UI.LongPressGestureRecognizer :: Duration, MaxDistance :: EVT 
+ENUM AwAUI.UI.LongPressPhase: Started, Moved, Ended, Cancelled
+TYPE AwAUI.UI.ManualUIClock :: NextDue, Now, PendingCount :: EVT 
+TYPE AwAUI.UI.MotionAttribute :: InitialValue :: EVT 
+TYPE AwAUI.UI.MotionHandle :: IsAnimating, Velocity :: EVT 
+TYPE AwAUI.UI.MutationOptions`3 :: CancelQueryKeys, InvalidateQueryKeys, OnError, OnMutate, OnSettled, OnSuccess, QueryClient :: EVT 
+TYPE AwAUI.UI.MutationSnapshot`1 :: Data, Error, HasData, IsError, IsIdle, IsPending, IsSuccess, Status :: EVT 
+ENUM AwAUI.UI.MutationStatus: Idle, Pending, Success, Error
+TYPE AwAUI.UI.Mutation`2 ::  :: EVT 
+TYPE AwAUI.UI.Mutation`3 :: Data, Error, HasData, IsError, IsIdle, IsPending, IsSuccess, Snapshot, State, Status :: EVT 
+TYPE AwAUI.UI.NativeViewHost :: Handle, Height, OnHostChanged, OnOverlayOcclusionChanged, Snapshot, SuppressNativeView, Width :: EVT 
+TYPE AwAUI.UI.NativeViewHostElement :: AttachedSlot, AutoSuppressed, Handle, IsFocusableByDefault, IsOccludedByOverlay, LastSubmittedLayout, Snapshot, SuppressNativeView :: EVT HostChanged, OverlayOcclusionChanged
+TYPE AwAUI.UI.NavigatingEventArgs :: Cancel :: EVT 
+TYPE AwAUI.UI.NavigationEntry :: Key, LifecycleState, Page, Parameter, Route, State :: EVT 
+TYPE AwAUI.UI.NavigationEventArgs :: Kind, Parameter, Result, SourceEntry, SourceRoute, TargetEntry, TargetRoute :: EVT 
+TYPE AwAUI.UI.NavigationException ::  :: EVT 
+TYPE AwAUI.UI.NavigationHost :: BackButtonService, Class, Id, InitialRoute, Navigator, Routes, Style :: EVT 
+ENUM AwAUI.UI.NavigationKind: Push, Pop, Replace, PopToRoot, Back
+ENUM AwAUI.UI.NavigationLifecycleState: Created, Active, Backgrounded, Destroyed
+TYPE AwAUI.UI.NavigationStack :: CanGoBack, CurrentEntry, Routes, Stack :: EVT BackRequested, Navigated, NavigatedFrom, Navigating
+TYPE AwAUI.UI.Navigator :: CanGoBack, CurrentEntry, Stack :: EVT BackRequested, Navigated, NavigatedFrom, Navigating
+TYPE AwAUI.UI.NestedScrollConnection ::  :: EVT 
+TYPE AwAUI.UI.Node :: IntKey, Key :: EVT 
+TYPE AwAUI.UI.NodeList :: Count, Item :: EVT 
+TYPE AwAUI.UI.NodeList+Enumerator :: Current :: EVT 
+TYPE AwAUI.UI.OverlayRoot :: Element, IsAttached, Layers :: EVT 
+TYPE AwAUI.UI.OverlayZOrder ::  :: EVT 
+ENUM AwAUI.UI.OverscrollBehavior: Auto, Contain, None
+ENUM AwAUI.UI.OverscrollMode: None, Bounce, Stretch, Glow
+TYPE AwAUI.UI.PaintSurface :: Draw, Height, Width :: EVT 
+ENUM AwAUI.UI.PanAxis: Both, X, Y
+TYPE AwAUI.UI.PanEvent :: Delta, Position, Total, Velocity :: EVT 
+TYPE AwAUI.UI.PanGestureRecognizer :: Axis, AxisLockRatio, LockAxis, MaxDistance :: EVT Cancelled, Changed, Ended, Started
+TYPE AwAUI.UI.Paragraph ::  :: EVT 
+TYPE AwAUI.UI.PinchEvent :: DeltaScale, Focus, Modifiers, Phase, PointerType, Scale, Source :: EVT 
+TYPE AwAUI.UI.PinchGestureRecognizer :: ScaleThreshold :: EVT 
+TYPE AwAUI.UI.PointerDragSession`1 :: IsActive, PointerId, StartPosition, State :: EVT 
+TYPE AwAUI.UI.PointerEvent :: Button, Buttons, ClickCount, IsPrimary, IsSynthetic, Modifiers, PointerId, PointerType, Position, Pressure :: EVT 
+TYPE AwAUI.UI.Portal :: Children, ZOrder :: EVT 
+TYPE AwAUI.UI.PreviewHost ::  :: EVT 
+ENUM AwAUI.UI.PseudoStates: None, Hover, Active, Focus, FocusVisible, FocusWithin, Disabled, Checked, PlaceholderShown
+TYPE AwAUI.UI.QueryClient :: DefaultRefetchOnWindowFocus, DefaultRetryCount, DefaultRetryDelay, DefaultStaleTime, EntryCount, IsAppActive, IsWindowFocused :: EVT 
+TYPE AwAUI.UI.QueryKey :: IsEmpty, Length, Segments :: EVT 
+TYPE AwAUI.UI.QueryOptions`1 :: Enabled, HasInitialData, InitialData, RefetchInterval, RefetchIntervalInBackground, RefetchOnWindowFocus, RetryCount, RetryDelay, ShouldRetry, StaleTime :: EVT 
+TYPE AwAUI.UI.QuerySnapshot`1 :: Data, DataUpdatedAt, Error, ErrorUpdatedAt, FailureCount, HasData, IsError, IsFetching, IsPending, IsStale, IsSuccess, Status :: EVT 
+ENUM AwAUI.UI.QueryStatus: Pending, Success, Error
+TYPE AwAUI.UI.Query`1 :: Data, DataUpdatedAt, Error, ErrorUpdatedAt, FailureCount, HasData, IsError, IsFetching, IsPending, IsStale, IsSuccess, Key, Snapshot, Status :: EVT 
+TYPE AwAUI.UI.Reactive ::  :: EVT 
+TYPE AwAUI.UI.ReactiveCell ::  :: EVT 
+TYPE AwAUI.UI.ReactiveSlotHelper ::  :: EVT 
+TYPE AwAUI.UI.ReactiveStore :: IsDisposed, IsInitialized, Scope, StoreName :: EVT 
+TYPE AwAUI.UI.Ref`1 :: Current :: EVT 
+TYPE AwAUI.UI.RenderPipeline :: AnimatedElementCount, Animator, AnyPointerCapability, BuildLayerTree, DefaultScrollPhysics, EffectiveScrollbarStyle, Frame, FrameVersion, HasRunningAnimations, HitTester, IncludeAppStyleSheets, IncrementalPaint, InlineFormattingEnabled, InterpolatePreciseWheel, LastDamage, LastDamageRects, LastFramePureComposite, LastFrameScrolled, LastLayerTreeResult, LastRecordedElements, LastSceneDiff, LastScrollDamage, LastScrollShift, LastTimings, LayerDescriptionCount, LayerDescriptionTree, NeedsAnimationFrame, PrimaryPointerCapability, PureCompositeFrameCount, RootFontScale, Scale, SceneFrame, ScrollShiftOptimization, ScrollbarStyle, SmoothScrolling, StyleEngine, TableLayoutEnabled, TextEngine, TouchScrollPhysics, TrackpadBounceEnabled, Viewport, VisualSlots :: EVT 
+TYPE AwAUI.UI.ReplacedElement ::  :: EVT 
+TYPE AwAUI.UI.ResourceSnapshot`1 :: Error, HasValue, IsBusy, IsFailure, IsLoading, IsReloading, IsSuccess, Status, Value :: EVT 
+ENUM AwAUI.UI.ResourceStatus: Loading, Success, Failure
+TYPE AwAUI.UI.Resource`1 :: Error, HasValue, IsBusy, IsDisposed, IsFailure, IsLoading, IsReloading, IsSuccess, Loader, Snapshot, State, Status, Value :: EVT 
+ENUM AwAUI.UI.Role: None, Generic, Button, Link, Text, Image, TextBox, CheckBox, Radio, Switch, Slider, ProgressBar, ComboBox, ListBox, Option, List, ListItem, Tree, TreeItem, Grid, Row, Cell, Tab, TabList, TabPanel, Menu, MenuBar, MenuItem, Dialog, AlertDialog, Alert, Status, Tooltip, Toolbar, Separator, Group, Region, Navigation, Heading, Presentation
+TYPE AwAUI.UI.RotateEvent :: AngleDegrees, DeltaDegrees, Focus, Modifiers, Phase, PointerType, Source :: EVT 
+TYPE AwAUI.UI.RotateGestureRecognizer :: AngleThreshold :: EVT 
+TYPE AwAUI.UI.RouteTable :: RouteNames :: EVT 
+ENUM AwAUI.UI.ScrollAlignment: Nearest, Start, Center, End
+TYPE AwAUI.UI.ScrollAnimation :: Duration, Easing :: EVT 
+TYPE AwAUI.UI.ScrollController :: ContentSize, Element, IsScrolling, MaxOffset, NestedConnection, Offset, OffsetX, OffsetY, OverscrollBehaviorX, OverscrollBehaviorY, Physics, ReactiveOffsetX, ReactiveOffsetY, ReactiveProgressX, ReactiveProgressY, ScrollAnchoring, ScrollbarThumbColor, ScrollbarTrackColor, ScrollbarWidth, ViewportSize :: EVT ScrollEnd, Scrolled
+ENUM AwAUI.UI.ScrollEasing: EaseOut, EaseInOut, Linear
+TYPE AwAUI.UI.ScrollEvent :: Controller, Delta, Offset :: EVT 
+TYPE AwAUI.UI.ScrollMetrics :: MaxScrollExtent, MinScrollExtent, OutOfRange, Overscroll, Pixels, ViewportDimension :: EVT 
+TYPE AwAUI.UI.ScrollPhysics :: MaxFlingVelocity, MinFlingVelocity, Overscroll :: EVT 
+ENUM AwAUI.UI.ScrollSource: Wheel, Touch, Keyboard, Scrollbar, Programmatic
+ENUM AwAUI.UI.ScrollbarWidth: Auto, Thin, None
+TYPE AwAUI.UI.SelectableTextBlock ::  :: EVT 
+TYPE AwAUI.UI.Shortcuts ::  :: EVT 
+ENUM AwAUI.UI.ShutdownMode: OnLastWindowClose, OnMainWindowClose, OnExplicitShutdown
+TYPE AwAUI.UI.ShutdownRequestedEventArgs :: Cancel :: EVT 
+TYPE AwAUI.UI.Simulation ::  :: EVT 
+TYPE AwAUI.UI.SingleViewApplicationLifetime :: Host, HostConfigured, HostConfiguring, MainView, PlatformBackend, Window :: EVT 
+TYPE AwAUI.UI.SingleViewWindowManager :: ActiveWindow, MainWindow, ModalFallbackHandler, SupportsMultipleWindows, Windows :: EVT 
+TYPE AwAUI.UI.SmartMagnifyEvent :: Focus, Modifiers, Source :: EVT 
+TYPE AwAUI.UI.SmoothScrollSimulation :: Target :: EVT 
+TYPE AwAUI.UI.Span ::  :: EVT 
+TYPE AwAUI.UI.SpringConfig :: Damping, Mass, Stiffness :: EVT 
+TYPE AwAUI.UI.SpringDescription :: Damping, Mass, Stiffness :: EVT 
+TYPE AwAUI.UI.SpringSimulation ::  :: EVT 
+TYPE AwAUI.UI.StartupEventArgs :: Args :: EVT 
+TYPE AwAUI.UI.StateAttribute :: Comparer, Factory, InitialValue :: EVT 
+TYPE AwAUI.UI.State`1 :: Value :: EVT 
+TYPE AwAUI.UI.StoreActionEvent :: ActionName, Duration, Exception, Phase, Store, Timestamp :: EVT 
+ENUM AwAUI.UI.StoreActionPhase: Before, After, Error
+TYPE AwAUI.UI.StoreDevTools ::  :: EVT 
+TYPE AwAUI.UI.StoreProvider`1 :: Child, DisposeOnUnmount, Factory, Instance :: EVT 
+TYPE AwAUI.UI.StoreRegistry :: IsDisposed :: EVT 
+ENUM AwAUI.UI.StoreScopeKind: Standalone, Global, Scoped
+TYPE AwAUI.UI.StoreSnapshot :: Entries, Scope, StoreName, StoreType, Timestamp :: EVT 
+TYPE AwAUI.UI.StoreStateChange :: CurrentValue, MemberName, PreviousValue, Store, Timestamp :: EVT 
+TYPE AwAUI.UI.Stores ::  :: EVT 
+TYPE AwAUI.UI.StyleValue :: IsEmpty, Text :: EVT 
+TYPE AwAUI.UI.SubmitEvent :: Value :: EVT 
+TYPE AwAUI.UI.Svg :: Document, Height, Width :: EVT 
+TYPE AwAUI.UI.SvgElement :: Document, Recordings :: EVT 
+ENUM AwAUI.UI.SwipeDirection: Left, Right, Up, Down
+TYPE AwAUI.UI.SwipeEvent :: Direction, Distance, FingerCount, PointerType, Position, Source, Velocity :: EVT 
+TYPE AwAUI.UI.SwipeGestureRecognizer :: MaxDistance, MinVelocity :: EVT 
+TYPE AwAUI.UI.TableStyleSheet ::  :: EVT 
+TYPE AwAUI.UI.TapEvent :: PointerType, Position, TapCount :: EVT 
+TYPE AwAUI.UI.TapGestureRecognizer :: MaxDistance, TapCount :: EVT 
+TYPE AwAUI.UI.Text :: BindContent, Content, HighlightSpans :: EVT 
+TYPE AwAUI.UI.TextArea ::  :: EVT 
+TYPE AwAUI.UI.TextBlock :: BindContent, Content, HighlightSpans :: EVT 
+TYPE AwAUI.UI.TextElement :: Content, HighlightSpans, IsEmpty :: EVT 
+TYPE AwAUI.UI.TextEngineSvgTextRenderer ::  :: EVT 
+TYPE AwAUI.UI.TextHighlightSpan :: Background, End, Foreground, Start :: EVT 
+TYPE AwAUI.UI.TextNode :: Text :: EVT 
+TYPE AwAUI.UI.TextNodeElement :: Text :: EVT 
+TYPE AwAUI.UI.TextSelection :: AnchorElement, AnchorOffset, EnableTouchSelection, FocusElement, FocusOffset, HandleColor, HasSelection, IsTouchSelection, SelectedText, SelectionVersion, ShowTouchHandles :: EVT SelectionChanged
+TYPE AwAUI.UI.TextSelectionEvent :: SelectedText, SelectionEnd, SelectionStart :: EVT 
+TYPE AwAUI.UI.TransitionEvent :: ElapsedTime, PropertyName, PseudoElement :: EVT 
+TYPE AwAUI.UI.UIClock :: Now :: EVT 
+TYPE AwAUI.UI.UIDevTools :: Agent, HighlightedElement, InspectMode, ShowOptions, Target, WebSocketEndpoint :: EVT ElementPicked, TogglePanelRequested
+TYPE AwAUI.UI.UIDevToolsOptions :: Address, Agent, AppName, ClassCandidates, ClassCandidatesRemoved, ListenWebSocket, PairingToken, Path, Port, TargetId, ToggleInspectKey, TogglePanelShortcutEnabled, TogglePanelTouchPoints :: EVT 
+TYPE AwAUI.UI.UIDiagnostic :: Code, Component, Message, Severity :: EVT 
+TYPE AwAUI.UI.UIError :: Component, Exception, Phase :: EVT 
+TYPE AwAUI.UI.UIHost :: BackendName, ClearColor, ContentScale, DevTools, Dispatcher, DroppedFrames, EffectiveRenderScale, LastDamage, LastFrame, MenuBar, MountStatistics, NativeViewHostManager, NonClientHitTest, PartialRaster, Pipeline, Platform, PlatformBackend, PlatformSettings, PresentedFrame, Root, RootFontScale, TopLevel, Window :: EVT ClientSideDecorationsChanged, Closed, ContentScaleChanged, FrameCompleted, LifecycleChanged, SafeAreaChanged, TitleBarInsetsChanged, WindowActivated, WindowPositionChanged, WindowStateChanged
+TYPE AwAUI.UI.UIRoot :: Accessibility, Clock, ComponentStyleSheets, ElementSnapshotProvider, FocusManager, FrameNumber, GpuInterop, HasCoarsePrimaryPointer, Host, Images, Input, IsPointerBlockingActive, IsScrollLockActive, Launcher, NeedsFrame, Overlay, Pipeline, Platform, RootElement, RootNode, Selection, SnapshotProvider, StorageProvider, SubtreeSnapshotProvider, TextEngine, ViewportSize :: EVT Diagnostic, FrameRequested, LayoutCompleted, UnhandledError
+TYPE AwAUI.UI.VelocityTracker ::  :: EVT 
+TYPE AwAUI.UI.VisualBindCallback ::  :: EVT 
+TYPE AwAUI.UI.VisualProps :: HasTransform, IsIdentity :: EVT 
+TYPE AwAUI.UI.WheelEvent :: DeltaMode, DeltaX, DeltaY, IsPrecise, Modifiers, MomentumPhase, Position, ScrollPhase :: EVT 
+TYPE AwAUI.UI.Window :: Backdrop, BackdropCornerRadius, BorderColor, CanActivate, Capabilities, ClientSize, Content, CornerPreference, CurrentScreen, Decorations, DialogResult, FrameShadowInsets, Host, InputRegion, IsActive, IsClosed, IsMaximized, IsModal, IsModalBlocked, IsShown, IsVisible, Key, Launcher, MaxHeight, MaxWidth, MenuBar, MinHeight, MinWidth, NonClientHitTest, Notifications, Options, OwnedWindows, Owner, Platform, PlatformSettings, Position, Resizable, SafeAreaInsets, Screens, ShowActivated, ShowInTaskbar, SizeToContent, StartupLocation, StorageProvider, Styles, Tag, Theme, Title, TitleBarColor, TitleBarInsets, TitleBarTextColor, Topmost, UsesClientSideDecorations, WindowState :: EVT Activated, Closed, Closing, ClosingRequested, Deactivated, IsActiveChanged, Opened, PositionChanged, StateChanged, TitleBarInsetsChanged
+ENUM AwAUI.UI.WindowCloseReason: UserClosing, Programmatic, OwnerWindowClosing, ApplicationShutdown
+TYPE AwAUI.UI.WindowClosingEventArgs :: Cancel, IsProgrammatic, Reason :: EVT 
+TYPE AwAUI.UI.WindowManager :: ActiveWindow, MainWindow, SupportsIndependentWindowThreads, SupportsMultipleWindows, Windows :: EVT ActiveWindowChanged, WindowClosed, WindowOpened
+TYPE AwAUI.UI.WindowPlacement :: Position, Size, State :: EVT 

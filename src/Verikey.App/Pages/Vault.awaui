@@ -1,0 +1,180 @@
+@namespace Verikey.App.Pages
+
+<div class="page">
+    <div class="header">
+        <text class="title">Verikey</text>
+        <div class="header-actions">
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => GoSync()">
+                <Icon Document="@LucideIcons.RefreshCw" Size="18px" />
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => GoSettings()">
+                <Icon Document="@LucideIcons.Settings" Size="18px" />
+            </Button>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="e => LockNow()">
+                <Icon Document="@LucideIcons.OctagonX" Size="18px" />
+            </Button>
+        </div>
+    </div>
+
+    <div class="search">
+        <Input Value="@Store.SearchText.Value"
+               OnChange="e => SetSearch(e.Value)"
+               Placeholder="搜索条目" />
+    </div>
+
+    <div class="list">
+        @if (Filtered.Count == 0)
+        {
+            <div class="empty">
+                @if (string.IsNullOrWhiteSpace(Store.SearchText.Value))
+                {
+                    <text class="empty-title">还没有 TOTP 条目</text>
+                    <text class="empty-hint">点击右下角 + 添加第一个 TOTP 条目</text>
+                }
+                else
+                {
+                    <text class="empty-title">没有匹配的条目</text>
+                    <text class="empty-hint">换一个关键字试试</text>
+                }
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Filtered)
+            {
+                <OtpCard @key="item.Id" Item="item" />
+            }
+        }
+    </div>
+
+    <div class="footer">
+        <Button Variant="ButtonVariant.Outline" @onclick="e => GoScan()">
+            <Icon Document="@LucideIcons.Search" Size="16px" />
+            <text>扫码添加</text>
+        </Button>
+        <Button @onclick="e => GoAdd()">
+            <Icon Document="@LucideIcons.Plus" Size="16px" />
+            <text>添加条目</text>
+        </Button>
+    </div>
+</div>
+
+<style>
+.page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+}
+
+.search {
+    width: 100%;
+}
+
+.list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+}
+
+.empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.empty-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty-hint {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: flex-end;
+}
+</style>
+
+@code {
+    AppStore Store => AppStore.Instance;
+
+    IReadOnlyList<EntryItem> Filtered => Store.FilteredEntries();
+
+    protected override void OnMount()
+    {
+        // 与 Flutter 版一致：防截屏只在金库页生效，离开本页即关闭。
+        if (Store.ScreenSecurityEnabled.Value)
+        {
+            Store.ScreenSecurity?.Enable();
+        }
+    }
+
+    protected override void OnUnmount()
+    {
+        Store.ScreenSecurity?.Disable();
+    }
+
+    void SetSearch(string? value)
+    {
+        Store.SearchText.Value = value ?? string.Empty;
+    }
+
+    void GoAdd()
+    {
+        Store.RouteParam.Value = null;
+        Store.Route.Value = AppRoute.AddEntry;
+    }
+
+    void GoScan()
+    {
+        Store.Route.Value = AppRoute.Scan;
+    }
+
+    void GoSettings()
+    {
+        Store.Route.Value = AppRoute.Settings;
+    }
+
+    void GoSync()
+    {
+        Store.Route.Value = AppRoute.Sync;
+    }
+
+    void LockNow()
+    {
+        Store.LockNow();
+    }
+}

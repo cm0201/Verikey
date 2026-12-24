@@ -1,0 +1,133 @@
+@namespace Verikey.App.Pages
+
+<div class="root">
+    @if (Store.Notice.Value is not null)
+    {
+        <div class="notice @(Store.NoticeIsError.Value ? "notice-error" : "")">
+            <text class="notice-text">@Store.Notice.Value</text>
+            <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.IconSm" @onclick="ClearNotice">
+                <Icon Document="@LucideIcons.X" Size="16px" />
+            </Button>
+        </div>
+    }
+
+    <div class="body">
+        @if (Store.LockState.Value == LockState.Locked)
+        {
+            <Unlock />
+        }
+        else if (Store.Route.Value == AppRoute.Onboarding)
+        {
+            <Onboarding />
+        }
+        else if (Store.LockState.Value == LockState.SetupRequired)
+        {
+            <SetupPassword />
+        }
+        else if (Store.Route.Value == AppRoute.AddEntry)
+        {
+            <AddEntry />
+        }
+        else if (Store.Route.Value == AppRoute.Scan)
+        {
+            <Scan />
+        }
+        else if (Store.Route.Value == AppRoute.Settings)
+        {
+            <Settings />
+        }
+        else if (Store.Route.Value == AppRoute.Sync)
+        {
+            <SyncPage />
+        }
+        else if (Store.Route.Value == AppRoute.QrCode)
+        {
+            <QrCode />
+        }
+        else
+        {
+            <Vault />
+        }
+    </div>
+</div>
+
+<style>
+.root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--foreground);
+}
+
+.notice {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.notice-error {
+    background-color: var(--destructive);
+    color: var(--primary-foreground);
+}
+
+.notice-text {
+    flex: 1;
+    font-size: 13px;
+}
+
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+</style>
+
+@code {
+    AppStore Store => AppStore.Instance;
+
+    IDisposable? _tick;
+
+    protected override void OnMount()
+    {
+        ShadcnTheme.SetDark(this.Root!, Store.DarkMode.Value);
+        Store.ThemeChanged += OnThemeChanged;
+        _tick = ScheduleNextTick();
+    }
+
+    protected override void OnUnmount()
+    {
+        Store.ThemeChanged -= OnThemeChanged;
+        _tick?.Dispose();
+        _tick = null;
+    }
+
+    void OnThemeChanged(bool dark)
+    {
+        ShadcnTheme.SetDark(this.Root!, dark);
+    }
+
+    void ClearNotice()
+    {
+        Store.ClearNotice();
+    }
+
+    /// <summary>在 UI 线程时钟上安排下一秒的推进。</summary>
+    IDisposable? ScheduleNextTick()
+    {
+        UIClock? clock = this.Root?.Clock;
+        return clock?.Schedule(TimeSpan.FromSeconds(1), OnTick);
+    }
+
+    void OnTick()
+    {
+        Store.AdvanceTick();
+        _tick = ScheduleNextTick();
+    }
+}

@@ -1,0 +1,72 @@
+# ===== .NET 构建产物 =====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+*.userosscache
+*.sln.docstates
+*.csproj.user
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ===== Visual Studio / Rider / VS Code =====
+.vs/
+.idea/
+.vscode/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# ===== NuGet =====
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+
+# ===== Android =====
+*.apk
+*.aab
+*.dex
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.ap_
+*.dex
+
+# ===== 临时文件 =====
+.tmp/
+*.tmp
+*.log
+*.bak
+*.swp
+Thumbs.db
+Desktop.ini
+
+# ===== 密钥与凭据（禁止入库）=====
+*.pfx
+*.p12
+*.jks
+*.keystore
+secrets.json
+*.secret
+.env
+.env.*
+appsettings.Development.json
+appsettings.*.local.json
+
+# ===== 数据库与运行时数据 =====
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ===== 工具产出的日志 =====
+tools/*.err
